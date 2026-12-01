@@ -65,7 +65,7 @@ export default function ScratchCard() {
   ];
 
   return (
-    <section id="scratch" className="relative w-full bg-[#F6E6CD] overflow-hidden pt-0 pb-16 sm:pb-24">
+    <section id="scratch" className="scroll-mt-14 relative w-full bg-[#F6E6CD] overflow-hidden pt-0 pb-16 sm:pb-24">
 
       {/* ============================================================== */}
       {/* MOBILE HEADING (Comes FIRST before details on mobile)          */}

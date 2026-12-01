@@ -76,7 +76,7 @@ export default function CelebrationHub() {
   };
 
   return (
-    <section id="celebrate" className="relative p-0 md:p-[20px] bg-[#849678] overflow-hidden">
+    <section id="celebrate" className="scroll-mt-14 relative p-0 md:p-[20px] bg-[#849678] overflow-hidden">
 
       {/* Wrapper */}
       <div className="relative w-full">

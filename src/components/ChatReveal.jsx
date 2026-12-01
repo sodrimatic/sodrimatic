@@ -52,7 +52,7 @@ export default function ChatReveal() {
   }, []);
 
   return (
-    <section id="story" className="relative w-full overflow-hidden bg-[#849678]">
+    <section id="story" className="scroll-mt-14 relative w-full overflow-hidden bg-[#849678]">
 
       {/* ============================================================== */}
       {/* 1. DESKTOP RIGHT 50% TORN PARCHMENT SECTION BACKGROUND        */}

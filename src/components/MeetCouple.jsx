@@ -152,7 +152,7 @@ export default function MeetCouple() {
   };
 
   return (
-    <section id="people" className="relative w-full pt-16 sm:pt-20 lg:pt-24 pb-0 bg-[#FAF6EE] overflow-hidden">
+    <section id="people" className="scroll-mt-14 relative w-full pt-16 sm:pt-20 lg:pt-24 pb-0 bg-[#FAF6EE] overflow-hidden">
 
       {/* Background Stucco Wall Texture (Subtle warm stone) */}
       <div

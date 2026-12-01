@@ -46,50 +46,115 @@ export default function Navbar({ onReplayIntro }) {
     { href: '#rsvp', id: 'rsvp', label: 'RSVP', icon: Heart, isRsvp: true },
   ];
 
-  // Active section scroll spy
+  // Track active nav-scroll token so user touch/wheel cancels any follow-up alignment
+  const navScrollCleanupRef = React.useRef(null);
+
+  // Active section scroll spy using document-relative coordinates
   useEffect(() => {
     const handleScrollSpy = () => {
-      const scrollPos = window.scrollY + window.innerHeight * 0.35;
+      const headerEl = document.querySelector('header');
+      const headerHeight = headerEl ? headerEl.getBoundingClientRect().height : 56;
+      const scrollPos = window.scrollY + headerHeight + Math.min(180, window.innerHeight * 0.25);
       const sectionIds = ['rsvp', 'celebrate', 'people', 'scratch', 'story', 'home'];
 
       for (const id of sectionIds) {
         const el = document.getElementById(id);
-        if (el && el.offsetTop <= scrollPos) {
-          setActiveSection(id);
-          break;
+        if (el) {
+          const top = el.getBoundingClientRect().top + window.scrollY;
+          if (top <= scrollPos) {
+            setActiveSection(id);
+            break;
+          }
         }
       }
     };
 
     window.addEventListener('scroll', handleScrollSpy, { passive: true });
     handleScrollSpy();
-    return () => window.removeEventListener('scroll', handleScrollSpy);
+    return () => {
+      window.removeEventListener('scroll', handleScrollSpy);
+      if (navScrollCleanupRef.current) {
+        navScrollCleanupRef.current();
+      }
+    };
   }, []);
+
+  // Scroll cleanly so the exact top edge of the target section sits right below the sticky header
+  const scrollToSection = (sectionId) => {
+    setActiveSection(sectionId);
+
+    if (navScrollCleanupRef.current) {
+      navScrollCleanupRef.current();
+      navScrollCleanupRef.current = null;
+    }
+
+    const getExactTargetTop = () => {
+      if (sectionId === 'home') return 0;
+      const target = document.getElementById(sectionId);
+      if (!target) return null;
+      const headerEl = document.querySelector('header');
+      const headerHeight = headerEl ? headerEl.getBoundingClientRect().height : 56;
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const rawTop = Math.round(target.getBoundingClientRect().top + window.scrollY - headerHeight);
+      return Math.max(0, Math.min(rawTop, maxScroll));
+    };
+
+    const initialTop = getExactTargetTop();
+    if (initialTop === null) return;
+
+    window.scrollTo({ top: initialTop, behavior: 'smooth' });
+
+    // Re-align once after scroll settles in case mobile address-bar or lazy images shifted height
+    let cancelled = false;
+    let fallbackTimer = null;
+
+    const cleanup = () => {
+      cancelled = true;
+      if (fallbackTimer) clearTimeout(fallbackTimer);
+      window.removeEventListener('touchstart', cleanup);
+      window.removeEventListener('wheel', cleanup);
+      window.removeEventListener('scrollend', onScrollEnd);
+    };
+
+    const alignIfNeeded = () => {
+      if (cancelled) return;
+      const finalTop = getExactTargetTop();
+      cleanup();
+      if (finalTop !== null && Math.abs(window.scrollY - finalTop) > 4) {
+        window.scrollTo({ top: finalTop, behavior: 'smooth' });
+      }
+    };
+
+    const onScrollEnd = () => alignIfNeeded();
+
+    window.addEventListener('touchstart', cleanup, { passive: true, once: true });
+    window.addEventListener('wheel', cleanup, { passive: true, once: true });
+    window.addEventListener('scrollend', onScrollEnd, { once: true });
+    fallbackTimer = setTimeout(alignIfNeeded, 750);
+    navScrollCleanupRef.current = cleanup;
+  };
 
   const handleNavClick = (e, href) => {
     e.preventDefault();
 
     if (href === '#venue') {
-      const target = document.querySelector('#scratch');
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth' });
-      }
+      scrollToSection('scratch');
       return;
     }
 
     if (href === '#cheer' || href === '#blessings' || href === '#gallery') {
-      window.location.hash = href;
-      const target = document.querySelector('#celebrate');
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth' });
+      if (window.history.replaceState) {
+        window.history.replaceState(null, '', href);
+        window.dispatchEvent(new HashChangeEvent('hashchange'));
+      } else {
+        window.location.hash = href;
       }
+      scrollToSection('celebrate');
       return;
     }
 
-    const target = document.querySelector(href);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth' });
-    }
+    const sectionId = href.replace('#', '');
+    scrollToSection(sectionId);
   };
 
   return (

@@ -76,7 +76,7 @@ export default function RSVPSection() {
   };
 
   return (
-    <section id="rsvp" className="relative w-full overflow-hidden bg-[#F6E6CD]">
+    <section id="rsvp" className="scroll-mt-14 relative w-full overflow-hidden bg-[#F6E6CD]">
 
       {/* ============================================================== */}
       {/* 1. DESKTOP LEFT 50% TORN PARCHMENT SECTION BACKGROUND          */}

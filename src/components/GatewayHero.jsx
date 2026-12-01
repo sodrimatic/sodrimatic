@@ -40,7 +40,7 @@ export default function GatewayHero() {
     <section
       ref={heroRef}
       id="home"
-      className="relative w-full h-[58dvh] min-h-[390px] max-h-[480px] sm:h-[65dvh] sm:min-h-[440px] sm:max-h-[560px] md:h-[calc(100vh-3.5rem)] md:min-h-[480px] md:max-h-[864px] bg-[#FAF6EE] select-none"
+      className="scroll-mt-14 relative w-full h-[58svh] min-h-[390px] max-h-[480px] sm:h-[65svh] sm:min-h-[440px] sm:max-h-[560px] md:h-[calc(100vh-3.5rem)] md:min-h-[480px] md:max-h-[864px] bg-[#FAF6EE] select-none"
     >
       {/* ============================================================== */}
       {/* 1. RESPONSIVE ILLUSTRATED MUMBAI HERO SCENE (EDGE-TO-EDGE)     */}
