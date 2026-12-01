@@ -22,7 +22,7 @@ export const content = {
   intro: {
     kicker: "A LITTLE NOTE FOR A BIGGER CHAPTER",
     together: "DHRITI & SOHAM",
-    foreverBegins: "our forever begins",
+    foreverBegins: "Forever begins here",
     openInvitation: "Open Invitation",
     subNote: "Tap seal or envelope to open",
     skip: "Skip Intro",
