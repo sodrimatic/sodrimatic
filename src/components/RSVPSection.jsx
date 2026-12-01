@@ -34,7 +34,7 @@ export default function RSVPSection() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
+
     // Security validation against script injection, HTML tags, and invalid length
     const validation = validateGuestName(fullName);
     if (!validation.valid) {
@@ -77,7 +77,7 @@ export default function RSVPSection() {
 
   return (
     <section id="rsvp" className="relative w-full overflow-hidden bg-[#F6E6CD]">
-      
+
       {/* ============================================================== */}
       {/* 1. DESKTOP LEFT 50% TORN PARCHMENT SECTION BACKGROUND          */}
       {/* Mirror reverse of the Note section: paper covers the left side  */}
@@ -95,12 +95,12 @@ export default function RSVPSection() {
       {/* 2. SPLIT SECTION CONTENT GRID (2 Equal Columns on Desktop)     */}
       {/* ============================================================== */}
       <div className="w-full grid grid-cols-1 lg:grid-cols-2 relative z-10">
-        
+
         {/* ============================================================== */}
         {/* LEFT COLUMN: THE HEADING & LETTERHEAD (Torn Parchment)         */}
         {/* ============================================================== */}
         <div className="relative w-full flex flex-col justify-center items-center lg:items-end pt-12 sm:pt-16 lg:pt-24 pb-10 sm:pb-14 lg:pb-24 px-6 sm:px-10 lg:px-12 xl:px-16">
-          
+
           {/* Mobile Parchment Background for Left Column */}
           <div className="lg:hidden absolute -top-1 inset-x-0 -bottom-1 z-0 overflow-hidden pointer-events-none select-none">
             <img
@@ -150,7 +150,7 @@ export default function RSVPSection() {
         {/* ============================================================== */}
         <div className="w-full pt-8 sm:pt-12 lg:pt-24 pb-32 sm:pb-28 lg:pb-24 px-6 sm:px-10 lg:px-12 xl:px-16 flex flex-col justify-center items-center lg:items-start">
           <div className="w-full max-w-md xl:max-w-lg lg:ml-4 xl:ml-10">
-            
+
             <AnimatePresence mode="wait">
               {!isSuccess ? (
                 <motion.form
@@ -187,18 +187,16 @@ export default function RSVPSection() {
                       <button
                         type="button"
                         onClick={() => setIsAttending(true)}
-                        className={`min-h-[50px] p-3 rounded-xl border transition-all flex items-center justify-between cursor-pointer text-left ${
-                          isAttending
+                        className={`min-h-[50px] p-3 rounded-xl border transition-all flex items-center justify-between cursor-pointer text-left ${isAttending
                             ? 'bg-[#FCE8F0] border-2 border-[#C43A6B] text-[#8B264A] shadow-xs'
                             : 'bg-[#FFFDF8] border border-[#D4AF37]/40 hover:border-[#D4AF37] text-[#5C4028]'
-                        }`}
+                          }`}
                       >
                         <span className={`block font-lora font-bold text-sm sm:text-base leading-tight ${isAttending ? 'text-[#8B264A]' : 'text-[#2B1B12]'}`}>
-                          {t.rsvp?.yes || 'Joyfully Accept'}
+                          {t.rsvp?.yes || 'Ofcourse Yes'}
                         </span>
-                        <div className={`w-4 h-4 rounded-full border flex items-center justify-center transition-all shrink-0 ml-2 ${
-                          isAttending ? 'border-[#C43A6B] bg-[#C43A6B] text-white shadow-xs' : 'border-[#C8A870]/60'
-                        }`}>
+                        <div className={`w-4 h-4 rounded-full border flex items-center justify-center transition-all shrink-0 ml-2 ${isAttending ? 'border-[#C43A6B] bg-[#C43A6B] text-white shadow-xs' : 'border-[#C8A870]/60'
+                          }`}>
                           {isAttending && <span className="w-1.5 h-1.5 rounded-full bg-white" />}
                         </div>
                       </button>
@@ -206,18 +204,16 @@ export default function RSVPSection() {
                       <button
                         type="button"
                         onClick={() => setIsAttending(false)}
-                        className={`min-h-[50px] p-3 rounded-xl border transition-all flex items-center justify-between cursor-pointer text-left ${
-                          !isAttending
+                        className={`min-h-[50px] p-3 rounded-xl border transition-all flex items-center justify-between cursor-pointer text-left ${!isAttending
                             ? 'bg-[#EFE7DC] border-2 border-[#5C4028] text-[#2B1B12] shadow-xs'
                             : 'bg-[#FFFDF8] border border-[#D4AF37]/40 hover:border-[#D4AF37] text-[#5C4028]'
-                        }`}
+                          }`}
                       >
                         <span className={`block font-lora font-bold text-sm sm:text-base leading-tight ${!isAttending ? 'text-[#2B1B12]' : 'text-[#2B1B12]'}`}>
-                          {t.rsvp?.no || 'Regretfully Decline'}
+                          {t.rsvp?.no || 'Unfortunately No'}
                         </span>
-                        <div className={`w-4 h-4 rounded-full border flex items-center justify-center transition-all shrink-0 ml-2 ${
-                          !isAttending ? 'border-[#5C4028] bg-[#5C4028] text-white shadow-xs' : 'border-[#C8A870]/60'
-                        }`}>
+                        <div className={`w-4 h-4 rounded-full border flex items-center justify-center transition-all shrink-0 ml-2 ${!isAttending ? 'border-[#5C4028] bg-[#5C4028] text-white shadow-xs' : 'border-[#C8A870]/60'
+                          }`}>
                           {!isAttending && <span className="w-1.5 h-1.5 rounded-full bg-white" />}
                         </div>
                       </button>
@@ -283,7 +279,7 @@ export default function RSVPSection() {
                   <div className="mt-4 p-4 rounded-xl border border-[#D4AF37]/50 bg-[#FFFDF8] shadow-xs w-full max-w-sm text-xs text-[#2B1B12] flex items-center justify-between">
                     <span className="font-bold">{fullName}</span>
                     <span className={`px-2 py-0.5 rounded-full font-semibold ${isAttending ? 'bg-[#FCE8F0] text-[#C43A6B]' : 'bg-[#EFE7DC] text-[#5C4028]'}`}>
-                      {isAttending ? 'Joyfully Accept' : 'Regretfully Decline'}
+                      {isAttending ? 'Ofcourse Yes' : 'Unfortunately No'}
                     </span>
                   </div>
 

@@ -84,7 +84,7 @@ export default function ChatReveal() {
                 {t.chat?.kicker || 'Leaked from the DmS'}
               </span>
               <h2 className="font-lora text-2xl sm:text-3xl lg:text-4xl text-[#FFFFFF] mt-1 font-medium tracking-wide drop-shadow-[0_2px_8px_rgba(0,0,0,0.18)]">
-                {t.chat?.title || 'The exact minute forever started'}
+                {t.chat?.title || "From 'Let's plan an outing' to 'Let's get married'"}
               </h2>
               <div className="w-12 h-0.5 bg-[#D4B458] mt-2 rounded-full mx-auto lg:mx-0 shadow-xs" />
             </div>

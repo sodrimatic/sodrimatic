@@ -28,6 +28,84 @@ import { useLanguage } from '../context/LanguageContext.jsx';
 export default function MeetCouple() {
   const { t } = useLanguage();
 
+  // Shared Mobile Family Lineage Card to keep typography, spacing, and readability consistent
+  const renderMobileFamilyCard = (family, keyPrefix, altText) => (
+    <div className="w-full relative min-h-[300px] sm:min-h-[345px] flex items-center justify-center filter drop-shadow-[0_4px_14px_rgba(40,25,14,0.12)] select-none">
+      {/* Vintage Lantern hanging at top-left edge of the parchment card */}
+      <div className="absolute -top-8 sm:-top-11 left-0 sm:left-1 z-20 w-11 sm:w-[58px] filter drop-shadow-[0_4px_10px_rgba(40,25,14,0.24)] select-none pointer-events-none">
+        <img
+          src="/images/vintage-lantern.png"
+          alt="Vintage Lantern"
+          className="w-full h-auto object-contain"
+        />
+      </div>
+
+      {/* Tall Deckled Parchment Card */}
+      <img
+        src="/images/family-card-parchment-tall.png"
+        alt={altText}
+        className="absolute inset-0 w-full h-full object-fill pointer-events-none select-none"
+      />
+
+      {/* Family Lineage Text with comfortable top/bottom parchment clearance */}
+      <div className="relative z-10 w-[86%] flex flex-col justify-center items-center text-center px-1.5 py-7 sm:py-9 gap-2 sm:gap-2.5">
+        {/* Grandparents */}
+        <div>
+          <span className="font-josefin text-[9px] sm:text-[10.5px] tracking-[0.16em] text-[#7A5C28] uppercase font-bold block mb-1 leading-none">
+            {family.grandparentsLabel}
+          </span>
+          <div className="font-lora text-[11.5px] sm:text-[13px] text-[#24170E] font-medium leading-[1.28] space-y-0.5">
+            {family.grandparents.map((name, i) => (
+              <p key={`${keyPrefix}-gp1-${i}`}>{name}</p>
+            ))}
+            <p className="font-vibes italic text-sm sm:text-base text-[#C43A6B] leading-none py-0.5">&amp;</p>
+            {family.grandparents2.map((name, i) => (
+              <p key={`${keyPrefix}-gp2-${i}`}>{name}</p>
+            ))}
+          </div>
+        </div>
+
+        {/* Divider */}
+        <div className="flex items-center justify-center gap-1.5">
+          <div className="w-5 h-px bg-[#C8A25D]/50" />
+          <span className="text-[7px] text-[#9E7B35]">❖</span>
+          <div className="w-5 h-px bg-[#C8A25D]/50" />
+        </div>
+
+        {/* Parents */}
+        <div>
+          <span className="font-josefin text-[9px] sm:text-[10.5px] tracking-[0.16em] text-[#7A5C28] uppercase font-bold block mb-1 leading-none">
+            {family.parentsLabel}
+          </span>
+          <div className="font-lora text-[11.5px] sm:text-[13px] text-[#24170E] font-medium leading-[1.28] space-y-0.5">
+            {family.parents.map((name, i) => (
+              <p key={`${keyPrefix}-p-${i}`}>{name}</p>
+            ))}
+          </div>
+        </div>
+
+        {/* Divider */}
+        <div className="flex items-center justify-center gap-1.5">
+          <div className="w-5 h-px bg-[#C8A25D]/50" />
+          <span className="text-[7px] text-[#9E7B35]">❖</span>
+          <div className="w-5 h-px bg-[#C8A25D]/50" />
+        </div>
+
+        {/* Sibling */}
+        <div>
+          <span className="font-josefin text-[9px] sm:text-[10.5px] tracking-[0.16em] text-[#7A5C28] uppercase font-bold block mb-1 leading-none">
+            {family.siblingsLabel}
+          </span>
+          <div className="font-lora text-[11.5px] sm:text-[13px] text-[#24170E] font-medium leading-[1.28]">
+            {family.siblings.map((name, i) => (
+              <p key={`${keyPrefix}-s-${i}`}>{name}</p>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+
   // Family details matching reference image
   const shahFamily = {
     surname: t.people?.brideFamily?.familySurname || 'THE SHAH FAMILY',
@@ -106,7 +184,7 @@ export default function MeetCouple() {
           </h2>
           <div className="w-12 h-0.5 bg-[#B8860B] mx-auto my-2 rounded-full shadow-xs" />
           <p className="font-vibes italic text-xl sm:text-2xl lg:text-3xl text-[#C43A6B] tracking-wide">
-            {t.people?.familiesSubtitle || 'Two different worlds, one beautiful story'}
+            {t.people?.familiesSubtitle || 'With the blessings of our elders and love from our families'}
           </p>
         </motion.div>
 
@@ -382,7 +460,7 @@ export default function MeetCouple() {
           {/* -------------------------------------------------------------- */}
           {/* BLOCK 1: BRIDE SIDE (Window Left, Tall Parchment Card Right)   */}
           {/* -------------------------------------------------------------- */}
-          <div className="grid grid-cols-[1fr_1.1fr] sm:grid-cols-2 gap-2 sm:gap-4 items-start">
+          <div className="grid grid-cols-[0.88fr_1.22fr] sm:grid-cols-2 gap-2 sm:gap-4 items-start">
 
             {/* Left Column: Bride Window + Name on top + Shah Wooden Sign */}
             <motion.div
@@ -394,10 +472,10 @@ export default function MeetCouple() {
             >
               {/* Bride Name on Top of Window */}
               <div className="text-center mb-1.5 select-none">
-                <span className="font-josefin text-[9px] sm:text-[10px] tracking-[0.2em] text-[#6E8752] uppercase font-bold block mb-0.5">
+                <span className="font-josefin text-[10px] sm:text-xs tracking-[0.2em] text-[#6E8752] uppercase font-bold block mb-0.5">
                   THE BRIDE
                 </span>
-                <h3 className="font-lora text-sm sm:text-base text-[#2B1B12] font-semibold tracking-wide">
+                <h3 className="font-lora text-base sm:text-lg text-[#2B1B12] font-semibold tracking-wide leading-tight">
                   Dhriti Kalpesh Shah
                 </h3>
                 <div className="w-6 h-0.5 bg-[#B8860B] mx-auto mt-1 rounded-full" />
@@ -413,7 +491,7 @@ export default function MeetCouple() {
               </div>
 
               {/* Shah Wooden Sign: Hanging directly from windowsill */}
-              <div className="w-[92%] -mt-11 sm:-mt-14 relative z-20">
+              <div className="w-[92%] -mt-10 sm:-mt-14 relative z-20">
                 <img
                   src="/images/shah-family-board.png?v=crop"
                   alt="The Shah Family Wooden Sign"
@@ -430,82 +508,7 @@ export default function MeetCouple() {
               transition={{ duration: 0.6, delay: 0.1 }}
               className="flex flex-col items-center pt-2 sm:pt-4"
             >
-              {/* Tall Parchment Card Container with Overhanging Corner Lantern */}
-              <div className="w-full relative aspect-[928/1180] flex items-center justify-center filter drop-shadow-[0_4px_14px_rgba(40,25,14,0.12)] select-none">
-
-                {/* Vintage Lantern hanging at top-left edge of the parchment card */}
-                <div className="absolute -top-8 sm:-top-11 left-0 sm:left-1 z-20 w-11 sm:w-[58px] filter drop-shadow-[0_4px_10px_rgba(40,25,14,0.24)] select-none pointer-events-none">
-                  <img
-                    src="/images/vintage-lantern.png"
-                    alt="Vintage Lantern"
-                    className="w-full h-auto object-contain"
-                  />
-                </div>
-
-                {/* Tall Deckled Parchment Card */}
-                <img
-                  src="/images/family-card-parchment-tall.png"
-                  alt="The Shah Family Lineage Card"
-                  className="absolute inset-0 w-full h-full object-fill pointer-events-none select-none"
-                />
-
-                {/* Family Lineage Text: Controlled height leaving comfortable top and bottom gaps */}
-                <div className="relative z-10 w-[86%] h-[82%] sm:h-[84%] flex flex-col justify-evenly items-center text-center px-1 py-1">
-                  {/* Grandparents */}
-                  <div>
-                    <span className="font-josefin text-[6.5px] sm:text-[8px] tracking-[0.16em] text-[#7A5C28] uppercase font-bold block mb-0.5 leading-none">
-                      {shahFamily.grandparentsLabel}
-                    </span>
-                    <div className="font-lora text-[8px] sm:text-[9.5px] text-[#24170E] font-medium leading-[1.15] space-y-0.5">
-                      {shahFamily.grandparents.map((name, i) => (
-                        <p key={`m-sgp1-${i}`}>{name}</p>
-                      ))}
-                      <p className="font-vibes italic text-[11px] sm:text-xs text-[#C43A6B] leading-none py-0.5">&amp;</p>
-                      {shahFamily.grandparents2.map((name, i) => (
-                        <p key={`m-sgp2-${i}`}>{name}</p>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Divider */}
-                  <div className="flex items-center justify-center gap-1 my-0.5">
-                    <div className="w-4 h-px bg-[#C8A25D]/50" />
-                    <span className="text-[5px] text-[#9E7B35]">❖</span>
-                    <div className="w-4 h-px bg-[#C8A25D]/50" />
-                  </div>
-
-                  {/* Parents */}
-                  <div>
-                    <span className="font-josefin text-[6.5px] sm:text-[8px] tracking-[0.16em] text-[#7A5C28] uppercase font-bold block mb-0.5 leading-none">
-                      {shahFamily.parentsLabel}
-                    </span>
-                    <div className="font-lora text-[8px] sm:text-[9.5px] text-[#24170E] font-medium leading-[1.15] space-y-0.5">
-                      {shahFamily.parents.map((name, i) => (
-                        <p key={`m-sp-${i}`}>{name}</p>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Divider */}
-                  <div className="flex items-center justify-center gap-1 my-0.5">
-                    <div className="w-4 h-px bg-[#C8A25D]/50" />
-                    <span className="text-[5px] text-[#9E7B35]">❖</span>
-                    <div className="w-4 h-px bg-[#C8A25D]/50" />
-                  </div>
-
-                  {/* Sibling */}
-                  <div>
-                    <span className="font-josefin text-[6.5px] sm:text-[8px] tracking-[0.16em] text-[#7A5C28] uppercase font-bold block mb-0.5 leading-none">
-                      {shahFamily.siblingsLabel}
-                    </span>
-                    <div className="font-lora text-[8px] sm:text-[9.5px] text-[#24170E] font-medium leading-[1.15]">
-                      {shahFamily.siblings.map((name, i) => (
-                        <p key={`m-ss-${i}`}>{name}</p>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
+              {renderMobileFamilyCard(shahFamily, 'm-shah', 'The Shah Family Lineage Card')}
             </motion.div>
 
           </div>
@@ -513,7 +516,7 @@ export default function MeetCouple() {
           {/* -------------------------------------------------------------- */}
           {/* MID-SECTION FLIGHT PATH (Weaving across blocks with plane)     */}
           {/* -------------------------------------------------------------- */}
-          <div className="relative w-full max-w-[190px] sm:max-w-[220px] mx-auto -mt-13 -mb-6 sm:-mt-15 sm:-mb-7 pointer-events-none select-none z-0">
+          <div className="relative w-full max-w-[190px] sm:max-w-[220px] mx-auto -mt-6 -mb-4 sm:-mt-8 sm:-mb-5 pointer-events-none select-none z-0">
             <img
               src="/images/flight-path-mobile.png"
               alt="Flight trail connecting families"
@@ -524,7 +527,7 @@ export default function MeetCouple() {
           {/* -------------------------------------------------------------- */}
           {/* BLOCK 2: GROOM SIDE (Tall Parchment Left, Window Right)        */}
           {/* -------------------------------------------------------------- */}
-          <div className="grid grid-cols-[1.1fr_1fr] sm:grid-cols-2 gap-2.5 sm:gap-4 items-start">
+          <div className="grid grid-cols-[1.22fr_0.88fr] sm:grid-cols-2 gap-2 sm:gap-4 items-start">
 
             {/* Left Column: Vintage Lantern + Tall Mehta Family Parchment Card */}
             <motion.div
@@ -534,82 +537,7 @@ export default function MeetCouple() {
               transition={{ duration: 0.6 }}
               className="flex flex-col items-center pt-2 sm:pt-4"
             >
-              {/* Tall Parchment Card Container with Overhanging Corner Lantern */}
-              <div className="w-full relative aspect-[928/1180] flex items-center justify-center filter drop-shadow-[0_4px_14px_rgba(40,25,14,0.12)] select-none">
-
-                {/* Vintage Lantern hanging at top-left edge of the parchment card */}
-                <div className="absolute -top-8 sm:-top-11 left-0 sm:left-1 z-20 w-11 sm:w-[58px] filter drop-shadow-[0_4px_10px_rgba(40,25,14,0.24)] select-none pointer-events-none">
-                  <img
-                    src="/images/vintage-lantern.png"
-                    alt="Vintage Lantern"
-                    className="w-full h-auto object-contain"
-                  />
-                </div>
-
-                {/* Tall Deckled Parchment Card */}
-                <img
-                  src="/images/family-card-parchment-tall.png"
-                  alt="The Mehta Family Lineage Card"
-                  className="absolute inset-0 w-full h-full object-fill pointer-events-none select-none"
-                />
-
-                {/* Family Lineage Text: Controlled height leaving comfortable top and bottom gaps */}
-                <div className="relative z-10 w-[86%] h-[82%] sm:h-[84%] flex flex-col justify-evenly items-center text-center px-1 py-1">
-                  {/* Grandparents */}
-                  <div>
-                    <span className="font-josefin text-[6.5px] sm:text-[8px] tracking-[0.16em] text-[#7A5C28] uppercase font-bold block mb-0.5 leading-none">
-                      {mehtaFamily.grandparentsLabel}
-                    </span>
-                    <div className="font-lora text-[8px] sm:text-[9.5px] text-[#24170E] font-medium leading-[1.15] space-y-0.5">
-                      {mehtaFamily.grandparents.map((name, i) => (
-                        <p key={`m-mgp1-${i}`}>{name}</p>
-                      ))}
-                      <p className="font-vibes italic text-[11px] sm:text-xs text-[#C43A6B] leading-none py-0.5">&amp;</p>
-                      {mehtaFamily.grandparents2.map((name, i) => (
-                        <p key={`m-mgp2-${i}`}>{name}</p>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Divider */}
-                  <div className="flex items-center justify-center gap-1 my-0.5">
-                    <div className="w-4 h-px bg-[#C8A25D]/50" />
-                    <span className="text-[5px] text-[#9E7B35]">❖</span>
-                    <div className="w-4 h-px bg-[#C8A25D]/50" />
-                  </div>
-
-                  {/* Parents */}
-                  <div>
-                    <span className="font-josefin text-[6.5px] sm:text-[8px] tracking-[0.16em] text-[#7A5C28] uppercase font-bold block mb-0.5 leading-none">
-                      {mehtaFamily.parentsLabel}
-                    </span>
-                    <div className="font-lora text-[8px] sm:text-[9.5px] text-[#24170E] font-medium leading-[1.15] space-y-0.5">
-                      {mehtaFamily.parents.map((name, i) => (
-                        <p key={`m-mp-${i}`}>{name}</p>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Divider */}
-                  <div className="flex items-center justify-center gap-1 my-0.5">
-                    <div className="w-4 h-px bg-[#C8A25D]/50" />
-                    <span className="text-[5px] text-[#9E7B35]">❖</span>
-                    <div className="w-4 h-px bg-[#C8A25D]/50" />
-                  </div>
-
-                  {/* Sibling */}
-                  <div>
-                    <span className="font-josefin text-[6.5px] sm:text-[8px] tracking-[0.16em] text-[#7A5C28] uppercase font-bold block mb-0.5 leading-none">
-                      {mehtaFamily.siblingsLabel}
-                    </span>
-                    <div className="font-lora text-[8px] sm:text-[9.5px] text-[#24170E] font-medium leading-[1.15]">
-                      {mehtaFamily.siblings.map((name, i) => (
-                        <p key={`m-ms-${i}`}>{name}</p>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
+              {renderMobileFamilyCard(mehtaFamily, 'm-mehta', 'The Mehta Family Lineage Card')}
             </motion.div>
 
             {/* Right Column: Groom Window + Name on top + Mehta Wooden Sign */}
@@ -622,10 +550,10 @@ export default function MeetCouple() {
             >
               {/* Groom Name on Top of Window */}
               <div className="text-center mb-1.5 select-none">
-                <span className="font-josefin text-[9px] sm:text-[10px] tracking-[0.2em] text-[#6E8752] uppercase font-bold block mb-0.5">
+                <span className="font-josefin text-[10px] sm:text-xs tracking-[0.2em] text-[#6E8752] uppercase font-bold block mb-0.5">
                   THE GROOM
                 </span>
-                <h3 className="font-lora text-sm sm:text-base text-[#2B1B12] font-semibold tracking-wide">
+                <h3 className="font-lora text-base sm:text-lg text-[#2B1B12] font-semibold tracking-wide leading-tight">
                   Soham Manish Mehta
                 </h3>
                 <div className="w-6 h-0.5 bg-[#B8860B] mx-auto mt-1 rounded-full" />
@@ -641,7 +569,7 @@ export default function MeetCouple() {
               </div>
 
               {/* Mehta Wooden Sign: Hanging directly from windowsill */}
-              <div className="w-[92%] -mt-11 sm:-mt-14 relative z-20">
+              <div className="w-[92%] -mt-10 sm:-mt-14 relative z-20">
                 <img
                   src="/images/mehta-family-board.png?v=crop"
                   alt="The Mehta Family Wooden Sign"
@@ -668,7 +596,7 @@ export default function MeetCouple() {
       >
         {/* Romantic Script */}
         <p className="font-vibes italic text-xl sm:text-2xl lg:text-3xl text-[#C43A6B] tracking-wide mb-2 sm:mb-3 px-4">
-          And paths begin to merge.....
+          Two different worlds, one beautiful story
         </p>
 
         {/* Mumbai meets Manhattan Skyline resting right at the bottom section border */}

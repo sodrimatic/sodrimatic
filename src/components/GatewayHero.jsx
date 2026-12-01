@@ -106,7 +106,7 @@ export default function GatewayHero() {
           transition={{ duration: 0.8, delay: 0.8, ease: 'easeOut' }}
           className="font-vibes italic text-xl sm:text-2xl md:text-3xl text-[#C43A6B] mt-0.5 sm:mt-1 tracking-wide drop-shadow-[0_1px_6px_rgba(255,255,255,0.95)] pointer-events-auto"
         >
-          {t.hero?.subtitle || 'our forever begins'}
+          {t.hero?.subtitle || 'Hand in hand, into forever'}
         </motion.p>
 
         {/* 4. Tagline & Accent */}

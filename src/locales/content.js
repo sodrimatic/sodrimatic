@@ -32,19 +32,19 @@ export const content = {
   // Section 1: Gateway Hero
   hero: {
     coupleNames: "Dhriti & Soham",
-    subtitle: "our forever begins",
-    tagline: "Join us for the celebrations and vows",
+    subtitle: "Hand in hand, into forever",
+    tagline: "SAVE THE DATES FOR LOVE, LAUGHTER & PHERAS!",
   },
 
   // Section 2A: Conversational Chat Reveal
   chat: {
     kicker: "Leaked from the DMs",
-    title: "The exact minute forever started",
+    title: "From 'Let's plan an outing' to 'Let's get married'",
     messages: [
-      { sender: "bride", text: "I think we should tell this to everyone 💕", time: "10:12 AM" },
-      { sender: "groom", text: "what?", time: "10:12 AM" },
-      { sender: "bride", text: "that WE ARE GETTING MARRIED! 💍", time: "10:13 AM" },
-      { sender: "groom", text: "Finally! It's been a long walk here 🥹", time: "10:13 AM" },
+      { sender: "bride", text: "I think we should tell this to everyone 💕", time: "02:06" },
+      { sender: "groom", text: "What?", time: "02:06" },
+      { sender: "bride", text: "That WE ARE GETTING MARRIED! 💍", time: "02:12" },
+      { sender: "groom", text: "Finally! It's been a long walk here 🥹", time: "02:12" },
     ],
   },
 
@@ -63,7 +63,7 @@ export const content = {
   scratch: {
     kicker: "SAVE OUR DATE & VENUE",
     title: "Wedding Details",
-    subtitle: "our forever begins",
+    subtitle: "a beautiful adventure begins",
     venueLabel: "THE VENUE",
     venueName: "Banquet 9 & 10",
     venueAddress: "Evershine Mall, Chincholi Bunder, New Link Road, Malad West, Mumbai",
@@ -88,7 +88,7 @@ export const content = {
   people: {
     sectionTitle: "Meet the Bride & Groom",
     sectionSubtitle: "THE TWO SOULS BEHIND THIS CELEBRATION",
-    familiesSubtitle: "Two different worlds, one beautiful story",
+    familiesSubtitle: "With the blessings of our elders and love from our families",
     brideFamily: {
       familySurname: "THE SHAH FAMILY",
       grandparentsLabel: "GRANDPARENTS",
@@ -137,7 +137,7 @@ export const content = {
   celebrationHub: {
     kicker: "THE CELEBRATION LOUNGE",
     title: "Celebration Lounge",
-    subtitle: "Cheer for the couple, shower your blessings, and explore our memory wall ♡",
+    subtitle: "Be a part of the celebrations, upload a memory with us, send us your blessings, and loudest cheer",
     tabTugOfWar: "Tug of War",
     tabBlessings: "Blessings",
     tabGallery: "Memory Wall",
@@ -161,12 +161,12 @@ export const content = {
   memoryWall: {
     title: "Memory Wall",
     uploadBtn: "UPLOAD A PHOTO →",
-    uploadTitle: "Add Your Memory to Our Wall",
+    uploadTitle: "Got a memory with us? Upload it here for us to revisit",
     dragPrompt: "Click or tap to choose a photo from camera roll",
     cancel: "Cancel",
-    submitting: "Uploading to Memory Wall...",
+    submitting: "Thank you for sharing your memory with us! 🤍",
     submitPhoto: "Save Memory",
-    polaroidSticky: "Good People · Better Memories ♡",
+    polaroidSticky: "Good Memories 🤍",
   },
 
   // Section 6: RSVP Form
@@ -176,8 +176,8 @@ export const content = {
     nameLabel: "Your Full Name",
     namePlaceholder: "Dhriti & Soham",
     attendingLabel: "Are you attending?",
-    yes: "Joyfully Accept",
-    no: "Regretfully Decline",
+    yes: "Ofcourse Yes",
+    no: "Unfortunately No",
     submit: "CONFIRM RSVP",
     submitting: "Submitting...",
     successTitle: "RSVP Received",

@@ -66,7 +66,7 @@ export default function ScratchCard() {
 
   return (
     <section id="scratch" className="relative w-full bg-[#F6E6CD] overflow-hidden pt-0 pb-16 sm:pb-24">
-      
+
       {/* ============================================================== */}
       {/* MOBILE HEADING (Comes FIRST before details on mobile)          */}
       {/* Framed by pure vine ropes descending from top: 0 to the board  */}
@@ -100,7 +100,7 @@ export default function ScratchCard() {
           </h2>
           <div className="w-12 h-0.5 bg-[#B8860B] my-2 rounded-full mx-auto" />
           <p className="font-vibes italic text-2xl text-[#C43A6B] tracking-wide">
-            {t.scratch?.subtitle || 'our forever begins'}
+            {t.scratch?.subtitle || 'a beautiful adventure begins'}
           </p>
         </div>
       </div>
@@ -134,7 +134,7 @@ export default function ScratchCard() {
               </h2>
               <div className="w-14 h-0.5 bg-[#B8860B] my-2.5 rounded-full" />
               <p className="font-vibes italic text-2xl sm:text-3xl text-[#C43A6B] tracking-wide">
-                {t.scratch?.subtitle || 'our forever begins'}
+                {t.scratch?.subtitle || 'a beautiful adventure begins'}
               </p>
             </div>
 
@@ -176,7 +176,7 @@ export default function ScratchCard() {
                 referrerPolicy="no-referrer-when-downgrade"
                 className="w-full h-full filter saturate-[1.05]"
               />
-              
+
               {/* Floating Directions Button */}
               <a
                 href="https://maps.google.com/?q=Banquet+9+Evershine+Mall+Chincholi+Bunder+New+Link+Road+Malad+West+Mumbai+400064"
@@ -231,10 +231,10 @@ export default function ScratchCard() {
               {/* Bottom aligns with the bottom of the map                     */}
               {/* ------------------------------------------------------------ */}
               <div className="relative z-20 w-full select-none">
-                
+
                 {/* Wooden Board Container: EXACT natural aspect ratio (1010 x 544) */}
                 <div className="relative w-full aspect-[1010/544] select-none">
-                  
+
                   {/* Exact Dark Oak Wooden Board Image (No box behind it!) */}
                   <img
                     src="/images/dark-oak-board-exact.png"
@@ -247,7 +247,7 @@ export default function ScratchCard() {
                   {/* Inset directly into the usable wooden board plank area      */}
                   {/* ========================================================== */}
                   <div className="absolute inset-[6.5%_8.5%_7.5%_8.5%] flex flex-col justify-between items-center text-center overflow-hidden rounded-2xl select-none px-3 sm:px-6 py-2.5 sm:py-4">
-                    
+
                     {/* 1. TOP PART: THE ILLUMINATED WEDDING DATE */}
                     <div className="flex flex-col items-center justify-center my-auto pt-1 sm:pt-2">
                       <span className="font-vibes italic text-xl sm:text-2xl md:text-3xl text-[#FDE08A] tracking-wide block leading-none drop-shadow-xs">
@@ -287,12 +287,12 @@ export default function ScratchCard() {
                           >
                             {/* Delicate antique inner border */}
                             <div className="absolute inset-0.5 border border-[#9C794A]/20 rounded-md sm:rounded-lg pointer-events-none" />
-                            
+
                             {/* Dark walnut vintage numeral */}
                             <span className="relative z-10 font-lora font-bold text-lg sm:text-2xl md:text-3xl text-[#2B180D] tabular-nums leading-none tracking-tight drop-shadow-2xs">
                               {item.value}
                             </span>
-                            
+
                             {/* Antique sepia label */}
                             <span className="relative z-10 font-josefin text-[7px] sm:text-[9px] text-[#7A5A36] tracking-widest uppercase font-bold mt-0.5 sm:mt-1 leading-none">
                               {item.sublabel}
