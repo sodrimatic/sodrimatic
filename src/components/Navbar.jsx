@@ -164,15 +164,19 @@ export default function Navbar({ onReplayIntro }) {
       {/* ============================================================== */}
       <header className="sticky top-0 z-40 h-14 bg-[#F7F8E8]/90 backdrop-blur-md border-b border-[#D7E4B8]/70 px-4 sm:px-6 transition-colors">
         <div className="max-w-7xl mx-auto h-full flex items-center justify-between">
-          {/* Brand Wordmark */}
-          <div className="flex items-center gap-2">
+          {/* Brand Monogram */}
+          <div className="flex items-center">
             <a
               href="#home"
               onClick={(e) => handleNavClick(e, '#home')}
-              className="font-lora font-bold text-xl sm:text-2xl tracking-widest text-[#3E4F2A] hover:text-[#C43A6B] transition-colors flex items-center gap-1.5"
+              aria-label={t.nav.brand || 'Dhriti & Soham'}
+              className="flex items-center min-h-[44px] py-1 transition-transform hover:scale-105 active:scale-95"
             >
-              <span>{t.nav.brand}</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-[#D86C9A]" />
+              <img
+                src="/new/ds-monogram.png"
+                alt="D&S Monogram"
+                className="h-9 sm:h-10 w-auto object-contain select-none"
+              />
             </a>
           </div>
 

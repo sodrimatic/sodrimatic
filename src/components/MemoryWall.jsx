@@ -583,7 +583,7 @@ export default function MemoryWall({ embedded = false, isActive = true }) {
         <div className="flex flex-wrap items-center justify-center gap-3 mb-6 font-josefin">
           <button
             onClick={() => setIsModalOpen(true)}
-            className="min-h-[46px] px-6 py-2.5 rounded-full bg-[#D86C9A] hover:bg-[#C43A6B] text-white text-xs sm:text-sm font-semibold tracking-wider flex items-center gap-2 shadow-md soft-glow-pink active:scale-95 transition-all cursor-pointer"
+            className="min-h-[46px] px-6 py-2.5 rounded-full bg-[#C43A6B] hover:bg-[#D86C9A] text-white text-xs sm:text-sm font-semibold tracking-wider flex items-center gap-2 shadow-md soft-glow-pink active:scale-95 transition-all cursor-pointer"
           >
             <Camera className="w-4 h-4" />
             <span>{t.memoryWall.uploadBtn}</span>
@@ -679,7 +679,7 @@ export default function MemoryWall({ embedded = false, isActive = true }) {
 
         {/* Bottom Note */}
         <div className="mt-4 text-center">
-          <span className="text-xs font-josefin text-[#7DA457]">
+          <span className="text-xs font-josefin text-[#C43A6B]">
             {t.memoryWall.polaroidSticky}
           </span>
         </div>

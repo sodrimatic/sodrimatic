@@ -174,7 +174,7 @@ export const content = {
     kicker: "KINDLY FAVOR US WITH YOUR REPLY",
     title: "Will You Join Our Celebration?",
     nameLabel: "Your Full Name",
-    namePlaceholder: "Dhriti & Soham",
+    namePlaceholder: "Your name is our guestlist...",
     attendingLabel: "Are you attending?",
     yes: "Ofcourse Yes",
     no: "Unfortunately No",
@@ -186,7 +186,7 @@ export const content = {
 
   // Section 7: Footer
   footer: {
-    tagline: "Made with some Love, Magic and Drama by #SoDrimatic.",
+    tagline: "Made with Love, Magic and Drama by #SoDrimatic.",
     rights: "All rights reserved.",
   },
 };

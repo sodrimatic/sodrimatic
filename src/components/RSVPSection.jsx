@@ -117,13 +117,12 @@ export default function RSVPSection() {
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             className="relative z-10 w-full max-w-md xl:max-w-lg lg:mr-4 xl:mr-10 text-center lg:text-left flex flex-col items-center lg:items-start"
           >
-            {/* Royal Wax Seal Crest */}
-            <div className="w-14 h-14 sm:w-16 sm:h-16 mb-2.5 filter drop-shadow-[0_4px_12px_rgba(40,25,14,0.22)]">
+            {/* D&S Monogram Crest */}
+            <div className="w-14 h-14 sm:w-16 sm:h-16 mb-2.5 filter drop-shadow-[0_2px_8px_rgba(255,255,255,0.65)]">
               <img
-                src="/new/wax-seal.png"
-                alt="Dhriti & Soham Royal Wax Seal"
-                className="w-full h-full object-contain"
-                loading="lazy"
+                src="/new/ds-monogram.png"
+                alt="Dhriti & Soham Monogram"
+                className="w-full h-full object-contain select-none"
               />
             </div>
 
@@ -173,7 +172,7 @@ export default function RSVPSection() {
                       maxLength={80}
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
-                      placeholder={t.rsvp?.namePlaceholder || 'Dhriti & Soham'}
+                      placeholder={t.rsvp?.namePlaceholder || 'Your name is our guestlist...'}
                       className="w-full min-h-[48px] px-4 py-3 rounded-xl border border-[#D4AF37]/50 bg-[#FFFDF8] text-sm sm:text-base text-[#2B1B12] placeholder-[#A08872]/60 focus:outline-none focus:border-[#C43A6B] focus:ring-2 focus:ring-[#C43A6B]/20 focus:bg-white transition-all shadow-xs"
                     />
                   </div>
@@ -188,8 +187,8 @@ export default function RSVPSection() {
                         type="button"
                         onClick={() => setIsAttending(true)}
                         className={`min-h-[50px] p-3 rounded-xl border transition-all flex items-center justify-between cursor-pointer text-left ${isAttending
-                            ? 'bg-[#FCE8F0] border-2 border-[#C43A6B] text-[#8B264A] shadow-xs'
-                            : 'bg-[#FFFDF8] border border-[#D4AF37]/40 hover:border-[#D4AF37] text-[#5C4028]'
+                          ? 'bg-[#FCE8F0] border-2 border-[#C43A6B] text-[#8B264A] shadow-xs'
+                          : 'bg-[#FFFDF8] border border-[#D4AF37]/40 hover:border-[#D4AF37] text-[#5C4028]'
                           }`}
                       >
                         <span className={`block font-lora font-bold text-sm sm:text-base leading-tight ${isAttending ? 'text-[#8B264A]' : 'text-[#2B1B12]'}`}>
@@ -205,8 +204,8 @@ export default function RSVPSection() {
                         type="button"
                         onClick={() => setIsAttending(false)}
                         className={`min-h-[50px] p-3 rounded-xl border transition-all flex items-center justify-between cursor-pointer text-left ${!isAttending
-                            ? 'bg-[#EFE7DC] border-2 border-[#5C4028] text-[#2B1B12] shadow-xs'
-                            : 'bg-[#FFFDF8] border border-[#D4AF37]/40 hover:border-[#D4AF37] text-[#5C4028]'
+                          ? 'bg-[#EFE7DC] border-2 border-[#5C4028] text-[#2B1B12] shadow-xs'
+                          : 'bg-[#FFFDF8] border border-[#D4AF37]/40 hover:border-[#D4AF37] text-[#5C4028]'
                           }`}
                       >
                         <span className={`block font-lora font-bold text-sm sm:text-base leading-tight ${!isAttending ? 'text-[#2B1B12]' : 'text-[#2B1B12]'}`}>

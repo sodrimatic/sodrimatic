@@ -250,7 +250,7 @@ export default function ScratchCard() {
 
                     {/* 1. TOP PART: THE ILLUMINATED WEDDING DATE */}
                     <div className="flex flex-col items-center justify-center my-auto pt-1 sm:pt-2">
-                      <span className="font-vibes italic text-xl sm:text-2xl md:text-3xl text-[#FDE08A] tracking-wide block leading-none drop-shadow-xs">
+                      <span className="font-vibes italic text-xl sm:text-2xl md:text-3xl text-[#FFF6E5] tracking-wide block leading-none drop-shadow-xs">
                         {t.scratch?.revealedPrefix || 'our wedding date is:'}
                       </span>
 
@@ -258,7 +258,7 @@ export default function ScratchCard() {
                         {t.scratch?.revealedDate || '12 February 2027'}
                       </h3>
 
-                      <p className="font-josefin font-semibold text-[10px] sm:text-xs md:text-sm tracking-[0.25em] text-[#E6DCC7] uppercase leading-none">
+                      <p className="font-josefin font-semibold text-[10px] sm:text-xs md:text-sm tracking-[0.25em] text-[#FFF6E5] uppercase leading-none">
                         {t.scratch?.revealedLocation || 'Friday · Mumbai'}
                       </p>
                     </div>
@@ -273,9 +273,9 @@ export default function ScratchCard() {
                             {t.scratch?.countdownTitle || 'The Countdown has started'}
                           </span>
                         </div>
-                        <span className="font-josefin text-[9px] sm:text-[10px] tracking-wider uppercase text-[#E8DCC2] font-semibold">
+                        {/* <span className="font-josefin text-[9px] sm:text-[10px] tracking-wider uppercase text-[#E8DCC2] font-semibold">
                           {timeLeft.days > 0 ? `${timeLeft.days} ${t.scratch?.days || 'Days'} To Go` : 'Today!'}
-                        </span>
+                        </span> */}
                       </div>
 
                       {/* 4 Vintage Aged Paper Countdown Cards */}

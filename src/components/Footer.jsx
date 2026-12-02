@@ -4,7 +4,7 @@
  * 
  * Application Footer
  * Sleek two-column footer bar:
- * - Left: "Made with some Love, Magic and Drama by #SoDrimatic."
+ * - Left: "Made with Love, Magic and Drama by #SoDrimatic."
  * - Right: "© {currentYear} #SoDrimatic. All rights reserved."
  * - Mobile ergonomics: bottom-padding clears the floating bottom navigation dock.
  */
@@ -24,7 +24,7 @@ export default function Footer() {
       <div className="max-w-6xl mx-auto px-4 sm:px-8 py-5 pb-24 sm:pb-5 md:pb-5 relative z-10 flex flex-col sm:flex-row items-center justify-between gap-2.5 sm:gap-4 text-center sm:text-left">
         {/* Left Side: Tagline */}
         <p className="font-josefin text-xs sm:text-sm text-[#F4ECE1] tracking-wide leading-relaxed">
-          Made with some Love, Magic and Drama by{' '}
+          Made with Love, Magic and Drama by{' '}
           <span className="text-[#D4AF37] font-semibold">#SoDrimatic</span>.
         </p>
 
