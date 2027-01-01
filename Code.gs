@@ -305,16 +305,7 @@ function doGet(e) {
     }
 
     if (action === "getCheers" || action === "getTugOfWar") {
-      const cache = CacheService.getScriptCache();
-      const cached = cache.get("cache_cheers");
-      if (cached) {
-        return ContentService.createTextOutput(cached).setMimeType(ContentService.MimeType.JSON);
-      }
-      const data = getCheerCounts();
-      try {
-        cache.put("cache_cheers", JSON.stringify(data), 15);
-      } catch (ce) {}
-      return jsonResponse(data);
+      return jsonResponse(getCheerCounts());
     }
 
     return jsonResponse({
@@ -476,32 +467,49 @@ function getCheerCounts() {
 }
 
 function handleCheer(data) {
-  const brideDelta = parseInt(data.brideDelta || (data.team === "bride" ? (data.delta || 1) : 0), 10) || 0;
-  const groomDelta = parseInt(data.groomDelta || (data.team === "groom" ? (data.delta || 1) : 0), 10) || 0;
+  const rawBrideDelta = parseInt(data.brideDelta || (data.team === "bride" ? (data.delta || 1) : 0), 10) || 0;
+  const rawGroomDelta = parseInt(data.groomDelta || (data.team === "groom" ? (data.delta || 1) : 0), 10) || 0;
+  const brideDelta = Math.max(0, Math.min(500, rawBrideDelta));
+  const groomDelta = Math.max(0, Math.min(500, rawGroomDelta));
 
-  const props = PropertiesService.getScriptProperties();
-  let bride = parseInt(props.getProperty("cheers_bride") || "0", 10);
-  let groom = parseInt(props.getProperty("cheers_groom") || "0", 10);
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
 
-  if (bride <= 0 || groom <= 0) {
-    const sheetData = readCheersFromSheet();
-    if (bride <= 0) bride = sheetData.bride;
-    if (groom <= 0) groom = sheetData.groom;
-  }
-
-  bride += brideDelta;
-  groom += groomDelta;
+  let bride = 148;
+  let groom = 148;
+  let shouldSyncSheet = false;
 
   try {
+    const props = PropertiesService.getScriptProperties();
+    bride = parseInt(props.getProperty("cheers_bride") || "0", 10);
+    groom = parseInt(props.getProperty("cheers_groom") || "0", 10);
+
+    if (isNaN(bride) || bride <= 0 || isNaN(groom) || groom <= 0) {
+      const sheetData = readCheersFromSheet();
+      if (isNaN(bride) || bride <= 0) bride = sheetData.bride;
+      if (isNaN(groom) || groom <= 0) groom = sheetData.groom;
+    }
+
+    bride += brideDelta;
+    groom += groomDelta;
+
     props.setProperty("cheers_bride", String(bride));
     props.setProperty("cheers_groom", String(groom));
-  } catch (e) {}
 
-  try {
-    CacheService.getScriptCache().remove("cache_cheers");
-  } catch (e) {}
+    // Throttle slow SpreadsheetApp backup writes to at most once every 20s outside lock
+    const now = Date.now();
+    const lastSync = parseInt(props.getProperty("cheers_last_sheet_sync") || "0", 10) || 0;
+    if (now - lastSync >= 20000) {
+      props.setProperty("cheers_last_sheet_sync", String(now));
+      shouldSyncSheet = true;
+    }
+  } finally {
+    lock.releaseLock();
+  }
 
-  syncCheersToSheet(bride, groom);
+  if (shouldSyncSheet) {
+    syncCheersToSheet();
+  }
 
   return jsonResponse({
     status: "success",
@@ -546,10 +554,15 @@ function readCheersFromSheet() {
   }
 }
 
-function syncCheersToSheet(bride, groom) {
+function syncCheersToSheet() {
   try {
     const ss = getTargetSpreadsheet();
     if (!ss) return;
+
+    // Read latest values right before writing so throttled sheet backup stays current
+    const props = PropertiesService.getScriptProperties();
+    const bride = parseInt(props.getProperty("cheers_bride") || "148", 10) || 148;
+    const groom = parseInt(props.getProperty("cheers_groom") || "148", 10) || 148;
 
     let sheet = ss.getSheetByName("TugOfWar") || ss.getSheetByName("Cheers");
     if (!sheet) {

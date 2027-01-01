@@ -34,9 +34,12 @@ let ongoingBlessingsPromise = null;
 let ongoingPhotosPromise = null;
 let ongoingCheersPromise = null;
 
-// Debounced Cheer Batch Buffer
+// Debounced & Serialized Cheer Batch Buffer
 let pendingBrideDelta = 0;
 let pendingGroomDelta = 0;
+let inFlightBrideDelta = 0;
+let inFlightGroomDelta = 0;
+let isFlushingCheers = false;
 let cheerDebounceTimer = null;
 
 // Reactive Listeners
@@ -339,13 +342,17 @@ export async function fetchCheers() {
 
   ongoingCheersPromise = (async () => {
     try {
-      const response = await fetchWithTimeout(`${APPS_SCRIPT_URL}?action=getCheers`, {}, 7500);
+      const response = await fetchWithTimeout(
+        `${APPS_SCRIPT_URL}?action=getCheers&_t=${Date.now()}`,
+        { cache: 'no-store' },
+        7500
+      );
       const data = await response.json();
 
       if (data && data.status === 'success' && typeof data.bride === 'number' && typeof data.groom === 'number') {
         const result = {
-          bride: data.bride + pendingBrideDelta,
-          groom: data.groom + pendingGroomDelta,
+          bride: data.bride + pendingBrideDelta + inFlightBrideDelta,
+          groom: data.groom + pendingGroomDelta + inFlightGroomDelta,
           lastUpdated: Date.now()
         };
 
@@ -373,8 +380,74 @@ export async function fetchCheers() {
 }
 
 /**
+ * Returns true when a cheer GET or POST request is currently in flight
+ */
+export function isCheerNetworkBusy() {
+  return Boolean(ongoingCheersPromise || isFlushingCheers);
+}
+
+/**
+ * Flush queued cheer deltas sequentially so concurrent taps never drop or race
+ */
+async function flushCheers() {
+  if (isFlushingCheers || !APPS_SCRIPT_URL) return;
+  if (pendingBrideDelta === 0 && pendingGroomDelta === 0) return;
+
+  isFlushingCheers = true;
+  const bDelta = pendingBrideDelta;
+  const gDelta = pendingGroomDelta;
+  pendingBrideDelta = 0;
+  pendingGroomDelta = 0;
+  inFlightBrideDelta = bDelta;
+  inFlightGroomDelta = gDelta;
+
+  try {
+    const response = await fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        action: 'cheer',
+        brideDelta: bDelta,
+        groomDelta: gDelta,
+        timestamp: new Date().toISOString()
+      })
+    });
+    const data = await response.json();
+    inFlightBrideDelta = 0;
+    inFlightGroomDelta = 0;
+
+    if (data && data.status === 'success' && typeof data.bride === 'number' && typeof data.groom === 'number') {
+      const fresh = {
+        bride: data.bride + pendingBrideDelta,
+        groom: data.groom + pendingGroomDelta,
+        lastUpdated: Date.now()
+      };
+      inMemoryCheers = fresh;
+      if (typeof window !== 'undefined') {
+        try {
+          localStorage.setItem(CACHE_KEY_CHEERS, JSON.stringify(fresh));
+        } catch (e) {}
+      }
+      notifyCheerListeners(fresh);
+    }
+  } catch (err) {
+    // Re-queue failed deltas so no user cheers are lost
+    pendingBrideDelta += inFlightBrideDelta;
+    pendingGroomDelta += inFlightGroomDelta;
+    inFlightBrideDelta = 0;
+    inFlightGroomDelta = 0;
+    console.warn('Cheer remote batch sync notice (re-queued locally):', err);
+  } finally {
+    isFlushingCheers = false;
+    if (pendingBrideDelta > 0 || pendingGroomDelta > 0) {
+      cheerDebounceTimer = setTimeout(flushCheers, 200);
+    }
+  }
+}
+
+/**
  * Increment cheer for Dhriti (Bride) or Soham (Groom).
- * Optimistic 0ms UI update + Debounced Batched Network Sync (zero extra cost, 95% fewer calls).
+ * Optimistic 0ms UI update + Serialized Debounced Network Sync.
  */
 export function sendCheer(team) {
   if (team === 'bride') {
@@ -401,49 +474,13 @@ export function sendCheer(team) {
 
   notifyCheerListeners(updated);
 
-  // Debounce network dispatch by 700ms so rapid clicking is batched into a single POST
   if (cheerDebounceTimer) {
     clearTimeout(cheerDebounceTimer);
   }
 
-  cheerDebounceTimer = setTimeout(async () => {
-    const bDelta = pendingBrideDelta;
-    const gDelta = pendingGroomDelta;
-    pendingBrideDelta = 0;
-    pendingGroomDelta = 0;
-
-    if (!APPS_SCRIPT_URL || (bDelta === 0 && gDelta === 0)) return;
-
-    try {
-      const response = await fetch(APPS_SCRIPT_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({
-          action: 'cheer',
-          brideDelta: bDelta,
-          groomDelta: gDelta,
-          timestamp: new Date().toISOString()
-        })
-      });
-      const data = await response.json();
-      if (data && data.status === 'success' && typeof data.bride === 'number' && typeof data.groom === 'number') {
-        const fresh = {
-          bride: data.bride + pendingBrideDelta,
-          groom: data.groom + pendingGroomDelta,
-          lastUpdated: Date.now()
-        };
-        inMemoryCheers = fresh;
-        if (typeof window !== 'undefined') {
-          try {
-            localStorage.setItem(CACHE_KEY_CHEERS, JSON.stringify(fresh));
-          } catch (e) {}
-        }
-        notifyCheerListeners(fresh);
-      }
-    } catch (err) {
-      console.warn('Cheer remote batch sync notice (saved locally):', err);
-    }
-  }, 700);
+  if (!isFlushingCheers) {
+    cheerDebounceTimer = setTimeout(flushCheers, 250);
+  }
 
   return updated;
 }

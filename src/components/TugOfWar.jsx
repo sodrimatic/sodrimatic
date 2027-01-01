@@ -9,11 +9,11 @@
  * positioned directly at the bottom of the rope-pulling artwork matching reference.
  */
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'motion/react';
 import confetti from 'canvas-confetti';
 import { useLanguage } from '../context/LanguageContext.jsx';
-import { getInitialCheers, fetchCheers, sendCheer, onCheersUpdated } from '../services/api.js';
+import { getInitialCheers, fetchCheers, sendCheer, onCheersUpdated, isCheerNetworkBusy } from '../services/api.js';
 import GameTitleBoard from './GameTitleBoard.jsx';
 
 /**
@@ -114,50 +114,95 @@ export default function TugOfWar({ embedded = false, isActive = true }) {
   const [brideCheers, setBrideCheers] = useState(() => initialScores.bride);
   const [groomCheers, setGroomCheers] = useState(() => initialScores.groom);
   const [idlePhase, setIdlePhase] = useState(0); // 0: neutral, 1: bride lean, 2: neutral, 3: groom lean
+  const [isInView, setIsInView] = useState(false);
+
+  const sectionRef = useRef(null);
+  const rallyUntilRef = useRef(0);
+  const lastSyncedScoresRef = useRef({ bride: initialScores.bride, groom: initialScores.groom });
+
+  // Activate a 12-second fast-sync rally window on local interaction or remote score changes
+  const markRallyActive = () => {
+    rallyUntilRef.current = Date.now() + 12000;
+  };
+
+  // Track whether Tug of War is actually visible in the viewport to avoid background pings
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setIsInView(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsInView(entry.isIntersecting),
+      { threshold: 0.05 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   // Sync cheers on mount & listen for background / multi-device updates
   useEffect(() => {
-    // 1. Reactive listener (updates immediately when cheers are received or batch-synced)
-    const unsubscribe = onCheersUpdated((data) => {
-      if (typeof data?.bride === 'number') {
-        setBrideCheers((prev) => Math.max(prev, data.bride));
+    const applyScores = (data) => {
+      if (typeof data?.bride === 'number' && typeof data?.groom === 'number') {
+        const prev = lastSyncedScoresRef.current;
+        if (data.bride > prev.bride || data.groom > prev.groom) {
+          markRallyActive();
+          lastSyncedScoresRef.current = {
+            bride: Math.max(prev.bride, data.bride),
+            groom: Math.max(prev.groom, data.groom),
+          };
+        }
+        setBrideCheers((c) => Math.max(c, data.bride));
+        setGroomCheers((c) => Math.max(c, data.groom));
       }
-      if (typeof data?.groom === 'number') {
-        setGroomCheers((prev) => Math.max(prev, data.groom));
-      }
-    });
+    };
 
-    // 2. Fetch fresh scores on mount
-    fetchCheers().then((data) => {
-      if (typeof data?.bride === 'number') {
-        setBrideCheers((prev) => Math.max(prev, data.bride));
-      }
-      if (typeof data?.groom === 'number') {
-        setGroomCheers((prev) => Math.max(prev, data.groom));
-      }
-    });
+    const unsubscribe = onCheersUpdated(applyScores);
+    fetchCheers().then(applyScores);
 
     return unsubscribe;
   }, []);
 
-  // Gentle live refresh polling (every 25 seconds) ONLY when this tab is active & visible
+  // Adaptive polling: 2s during active rally (12s after activity), 15s when idle, 0 when hidden/offscreen
   useEffect(() => {
-    if (!isActive) return;
+    if (!isActive || !isInView) return;
 
-    const interval = setInterval(() => {
-      if (typeof document !== 'undefined' && document.hidden) return;
-      fetchCheers().then((data) => {
-        if (typeof data?.bride === 'number') {
-          setBrideCheers((prev) => Math.max(prev, data.bride));
-        }
-        if (typeof data?.groom === 'number') {
-          setGroomCheers((prev) => Math.max(prev, data.groom));
-        }
-      });
-    }, 25000);
+    let timerId = null;
+    let cancelled = false;
 
-    return () => clearInterval(interval);
-  }, [isActive]);
+    const scheduleNext = () => {
+      if (cancelled) return;
+      const inRally = Date.now() < rallyUntilRef.current;
+      const delay = inRally ? 2000 : 15000;
+      timerId = setTimeout(runPoll, delay);
+    };
+
+    const runPoll = async () => {
+      if (cancelled) return;
+      if (typeof document !== 'undefined' && !document.hidden && !isCheerNetworkBusy()) {
+        await fetchCheers();
+      }
+      scheduleNext();
+    };
+
+    // Immediate sync when entering view/tab or returning from background
+    const handleResume = () => {
+      if (typeof document !== 'undefined' && !document.hidden && !isCheerNetworkBusy()) {
+        fetchCheers();
+      }
+    };
+
+    handleResume();
+    scheduleNext();
+    document.addEventListener('visibilitychange', handleResume);
+
+    return () => {
+      cancelled = true;
+      if (timerId) clearTimeout(timerId);
+      document.removeEventListener('visibilitychange', handleResume);
+    };
+  }, [isActive, isInView]);
 
   // Periodic subtle idle sway between neutral, bride slightly winning, groom slightly winning
   useEffect(() => {
@@ -181,6 +226,7 @@ export default function TugOfWar({ embedded = false, isActive = true }) {
   const totalShiftPercent = Math.max(-26, Math.min(26, advantageShift + currentIdleShift));
 
   const cheerBride = () => {
+    markRallyActive();
     setBrideCheers((prev) => prev + 1);
     sendCheer('bride');
 
@@ -195,6 +241,7 @@ export default function TugOfWar({ embedded = false, isActive = true }) {
   };
 
   const cheerGroom = () => {
+    markRallyActive();
     setGroomCheers((prev) => prev + 1);
     sendCheer('groom');
 
@@ -210,6 +257,7 @@ export default function TugOfWar({ embedded = false, isActive = true }) {
 
   return (
     <section
+      ref={sectionRef}
       id="cheer"
       className={
         embedded
