@@ -812,10 +812,10 @@ function handleRsvp(data) {
     sheet = ss.insertSheet("RSVP");
   }
 
-  // If brand new or empty sheet, add clean 4-column header row
+  // If brand new or empty sheet, add clean header row including Guests
   if (sheet.getLastRow() === 0) {
-    sheet.appendRow(["Timestamp", "Full Name", "Attending", "Message"]);
-    sheet.getRange(1, 1, 1, 4).setFontWeight("bold");
+    sheet.appendRow(["Timestamp", "Full Name", "Attending", "Guests", "Message"]);
+    sheet.getRange(1, 1, 1, 5).setFontWeight("bold");
   }
 
   // Check existing sheet headers to map columns dynamically without shifting
@@ -834,7 +834,7 @@ function handleRsvp(data) {
       if (h.indexOf("time") > -1 || h.indexOf("date") > -1) return new Date();
       if (h.indexOf("name") > -1) return data.name || "Anonymous";
       if (h.indexOf("attend") > -1) return data.attending ? "Joyfully Accept" : "Regretfully Decline";
-      if (h.indexOf("guest") > -1) return data.guests || (data.attending ? "Attending" : "-");
+      if (h.indexOf("guest") > -1) return data.guests != null ? data.guests : (data.attending ? "Attending" : "-");
       if (h.indexOf("diet") > -1) return data.dietary || "-";
       if (h.indexOf("mess") > -1 || h.indexOf("note") > -1 || h.indexOf("wish") > -1) return data.message || "";
       return "";
@@ -845,7 +845,7 @@ function handleRsvp(data) {
       new Date(),
       data.name || "Anonymous",
       data.attending ? "Joyfully Accepts" : "Regretfully Decline",
-      data.message || ""
+      data.message || (data.guests != null ? (data.guests + " Guest(s)") : "")
     ]);
   }
 

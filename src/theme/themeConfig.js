@@ -57,15 +57,18 @@ export const themeConfig = {
   },
 
   fonts: {
-    // Romantic cursive display accent (Couple names, special statements)
-    cursive: "'Great Vibes', cursive",
-    greatVibes: "'Great Vibes', cursive",
-    monteCarlo: "'Great Vibes', cursive",
-    beauRivage: "'Great Vibes', cursive",
-    // Editorial headings (Section titles, event titles, numerals)
-    heading: "'Lora', Georgia, serif",
-    lora: "'Lora', Georgia, serif",
-    bodoniModa: "'Lora', Georgia, serif",
+    // Secondary editorial accent (Lora)
+    cursive: "'Lora', Georgia, serif",
+    quintessential: "'Lora', Georgia, serif",
+    greatVibes: "'Lora', Georgia, serif",
+    monteCarlo: "'Lora', Georgia, serif",
+    beauRivage: "'Lora', Georgia, serif",
+    // Editorial headings (Playfair Display)
+    heading: "'Playfair Display', Georgia, serif",
+    playfairDisplay: "'Playfair Display', Georgia, serif",
+    elsieSwashCaps: "'Playfair Display', Georgia, serif",
+    lora: "'Playfair Display', Georgia, serif",
+    bodoniModa: "'Playfair Display', Georgia, serif",
     // UI, navigation, body, buttons, stepper
     body: "'Josefin Sans', sans-serif",
     josefinSans: "'Josefin Sans', sans-serif",

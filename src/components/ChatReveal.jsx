@@ -245,7 +245,7 @@ export default function ChatReveal() {
 
             <div className="w-12 h-0.5 bg-[#D4B458] my-3 rounded-full mx-auto lg:mx-0 shadow-xs" />
 
-            <p className="font-vibes italic text-2xl sm:text-3xl text-[#C43A6B] tracking-wide mb-5">
+            <p className="font-vibes italic text-2xl sm:text-[26px] text-[#C43A6B] tracking-wide mb-5">
               {t.note?.subtitle || 'Well this is happening!'}
             </p>
 

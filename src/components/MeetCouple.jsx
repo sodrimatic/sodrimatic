@@ -183,7 +183,7 @@ export default function MeetCouple() {
             {t.people?.sectionTitle || 'Meet the Bride & Groom'}
           </h2>
           <div className="w-12 h-0.5 bg-[#B8860B] mx-auto my-2 rounded-full shadow-xs" />
-          <p className="font-vibes italic text-xl sm:text-2xl lg:text-3xl text-[#C43A6B] tracking-wide">
+          <p className="font-vibes italic text-xl sm:text-2xl lg:text-[26px] text-[#C43A6B] tracking-wide">
             {t.people?.familiesSubtitle || 'With the blessings of our elders and love from our families'}
           </p>
         </motion.div>
@@ -595,7 +595,7 @@ export default function MeetCouple() {
         className="mt-14 sm:mt-18 text-center flex flex-col items-center w-full relative z-10"
       >
         {/* Romantic Script */}
-        <p className="font-vibes italic text-xl sm:text-2xl lg:text-3xl text-[#C43A6B] tracking-wide mb-2 sm:mb-3 px-4">
+        <p className="font-vibes italic text-xl sm:text-2xl lg:text-[26px] text-[#C43A6B] tracking-wide mb-2 sm:mb-3 px-4">
           Two different worlds, one beautiful story
         </p>
 

@@ -20,17 +20,27 @@ import confetti from 'canvas-confetti';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import { submitRsvp } from '../services/api.js';
 import { validateGuestName } from '../services/security.js';
-import { Send, CheckCircle2, AlertCircle } from 'lucide-react';
+import { Send, CheckCircle2, AlertCircle, Minus, Plus, Users } from 'lucide-react';
 
 export default function RSVPSection() {
   const { t } = useLanguage();
 
   const [fullName, setFullName] = useState('');
-  const [isAttending, setIsAttending] = useState(true);
+  const [guestCount, setGuestCount] = useState(0);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
+
+  const decrementGuests = () => {
+    setErrorMsg('');
+    setGuestCount((prev) => Math.max(0, prev - 1));
+  };
+
+  const incrementGuests = () => {
+    setErrorMsg('');
+    setGuestCount((prev) => Math.min(10, prev + 1));
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -42,13 +52,20 @@ export default function RSVPSection() {
       return;
     }
 
+    // Guest count validation (valid range 0 to 10)
+    if (!Number.isInteger(guestCount) || guestCount < 0 || guestCount > 10) {
+      setErrorMsg('Please select a valid guest count.');
+      return;
+    }
+
     setErrorMsg('');
     setIsSubmitting(true);
 
     try {
       await submitRsvp({
         name: validation.sanitized,
-        attending: isAttending,
+        attending: guestCount > 0,
+        guests: guestCount,
         message: '',
       });
 
@@ -71,7 +88,8 @@ export default function RSVPSection() {
 
   const resetForm = () => {
     setFullName('');
-    setIsAttending(true);
+    setGuestCount(0);
+    setErrorMsg('');
     setIsSuccess(false);
   };
 
@@ -126,17 +144,13 @@ export default function RSVPSection() {
               />
             </div>
 
-            <span className="font-josefin text-xs tracking-[0.25em] text-[#7A5229] uppercase font-bold block mb-1">
-              {t.rsvp?.kicker || 'KINDLY FAVOR US WITH YOUR REPLY'}
-            </span>
-
             <h2 className="font-lora text-2xl sm:text-3xl lg:text-4xl text-[#2B1B12] mt-1 font-medium tracking-wide">
-              {t.rsvp?.title || 'Will You Join Our Celebration?'}
+              {t.rsvp?.title || 'We invite you to join our celebration!'}
             </h2>
 
             <div className="w-12 h-0.5 bg-[#B8860B] my-3 rounded-full mx-auto lg:mx-0 shadow-xs" />
 
-            <p className="font-vibes italic text-2xl sm:text-3xl text-[#C43A6B] tracking-wide">
+            <p className="font-vibes italic text-2xl sm:text-[26px] text-[#C43A6B] tracking-wide">
               our forever begins
             </p>
           </motion.div>
@@ -164,7 +178,7 @@ export default function RSVPSection() {
                   {/* FIELD 1: Full Name (Boxed Input) */}
                   <div>
                     <label className="text-xs font-bold uppercase tracking-[0.22em] text-[#7A5229] block mb-1.5">
-                      {t.rsvp?.nameLabel || 'Your Full Name'}
+                      {t.rsvp?.nameLabel || 'Full Name'} <span className="text-[#C43A6B]">*</span>
                     </label>
                     <input
                       type="text"
@@ -172,50 +186,52 @@ export default function RSVPSection() {
                       maxLength={80}
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
-                      placeholder={t.rsvp?.namePlaceholder || 'Your name is our guestlist...'}
+                      placeholder={t.rsvp?.namePlaceholder || 'Your name on our guestlist...'}
                       className="w-full min-h-[48px] px-4 py-3 rounded-xl border border-[#D4AF37]/50 bg-[#FFFDF8] text-sm sm:text-base text-[#2B1B12] placeholder-[#A08872]/60 focus:outline-none focus:border-[#C43A6B] focus:ring-2 focus:ring-[#C43A6B]/20 focus:bg-white transition-all shadow-xs"
                     />
                   </div>
 
-                  {/* FIELD 2: Attending (Yes or No - Boxed Options) */}
+                  {/* FIELD 2: Guest Count Stepper (0 to 10) */}
                   <div>
                     <label className="text-xs font-bold uppercase tracking-[0.22em] text-[#7A5229] block mb-2">
-                      {t.rsvp?.attendingLabel || 'Are you attending?'}
+                      {t.rsvp?.guestLabel || 'Guest Count'} <span className="text-[#C43A6B]">*</span>
                     </label>
-                    <div className="grid grid-cols-2 gap-3">
-                      <button
-                        type="button"
-                        onClick={() => setIsAttending(true)}
-                        className={`min-h-[50px] p-3 rounded-xl border transition-all flex items-center justify-between cursor-pointer text-left ${isAttending
-                          ? 'bg-[#FCE8F0] border-2 border-[#C43A6B] text-[#8B264A] shadow-xs'
-                          : 'bg-[#FFFDF8] border border-[#D4AF37]/40 hover:border-[#D4AF37] text-[#5C4028]'
-                          }`}
-                      >
-                        <span className={`block font-lora font-bold text-sm sm:text-base leading-tight ${isAttending ? 'text-[#8B264A]' : 'text-[#2B1B12]'}`}>
-                          {t.rsvp?.yes || 'Ofcourse Yes'}
+                    <div className="w-full min-h-[54px] px-3 py-2 rounded-xl border border-[#D4AF37]/50 bg-[#FFFDF8] shadow-xs flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-2.5 text-[#5C4028]">
+                        <Users className="w-4 h-4 text-[#C43A6B] shrink-0" />
+                        <span className="text-xs sm:text-sm font-medium">
+                          Number of Guests
                         </span>
-                        <div className={`w-4 h-4 rounded-full border flex items-center justify-center transition-all shrink-0 ml-2 ${isAttending ? 'border-[#C43A6B] bg-[#C43A6B] text-white shadow-xs' : 'border-[#C8A870]/60'
-                          }`}>
-                          {isAttending && <span className="w-1.5 h-1.5 rounded-full bg-white" />}
-                        </div>
-                      </button>
+                      </div>
 
-                      <button
-                        type="button"
-                        onClick={() => setIsAttending(false)}
-                        className={`min-h-[50px] p-3 rounded-xl border transition-all flex items-center justify-between cursor-pointer text-left ${!isAttending
-                          ? 'bg-[#EFE7DC] border-2 border-[#5C4028] text-[#2B1B12] shadow-xs'
-                          : 'bg-[#FFFDF8] border border-[#D4AF37]/40 hover:border-[#D4AF37] text-[#5C4028]'
-                          }`}
-                      >
-                        <span className={`block font-lora font-bold text-sm sm:text-base leading-tight ${!isAttending ? 'text-[#2B1B12]' : 'text-[#2B1B12]'}`}>
-                          {t.rsvp?.no || 'Unfortunately No'}
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={decrementGuests}
+                          disabled={guestCount <= 0}
+                          aria-label="Decrease guest count"
+                          className="w-11 h-11 rounded-lg border border-[#D4AF37]/50 bg-[#FAF5EB] hover:bg-[#FCE8F0] hover:border-[#C43A6B] disabled:opacity-40 disabled:pointer-events-none flex items-center justify-center text-[#2B1B12] transition-colors cursor-pointer active:scale-95"
+                        >
+                          <Minus className="w-4 h-4" />
+                        </button>
+
+                        <span
+                          aria-live="polite"
+                          className="min-w-[2.25rem] text-center font-lora font-bold text-lg sm:text-xl text-[#2B1B12] select-none"
+                        >
+                          {guestCount}
                         </span>
-                        <div className={`w-4 h-4 rounded-full border flex items-center justify-center transition-all shrink-0 ml-2 ${!isAttending ? 'border-[#5C4028] bg-[#5C4028] text-white shadow-xs' : 'border-[#C8A870]/60'
-                          }`}>
-                          {!isAttending && <span className="w-1.5 h-1.5 rounded-full bg-white" />}
-                        </div>
-                      </button>
+
+                        <button
+                          type="button"
+                          onClick={incrementGuests}
+                          disabled={guestCount >= 10}
+                          aria-label="Increase guest count"
+                          className="w-11 h-11 rounded-lg border border-[#D4AF37]/50 bg-[#FAF5EB] hover:bg-[#FCE8F0] hover:border-[#C43A6B] disabled:opacity-40 disabled:pointer-events-none flex items-center justify-center text-[#2B1B12] transition-colors cursor-pointer active:scale-95"
+                        >
+                          <Plus className="w-4 h-4" />
+                        </button>
+                      </div>
                     </div>
                   </div>
 
@@ -239,7 +255,7 @@ export default function RSVPSection() {
                       ) : (
                         <>
                           <Send className="w-4 h-4 text-[#FDE08A]" />
-                          <span>{t.rsvp?.submit || 'CONFIRM RSVP'}</span>
+                          <span>{t.rsvp?.submit || 'Confirm your presence'}</span>
                         </>
                       )}
                     </button>
@@ -263,22 +279,22 @@ export default function RSVPSection() {
                     {t.rsvp?.successTitle || 'RSVP Received'}
                   </h3>
 
-                  <p className="font-vibes italic text-2xl sm:text-3xl text-[#C43A6B] mt-0.5">
+                  <p className="font-vibes italic text-2xl sm:text-[26px] text-[#C43A6B] mt-0.5">
                     Dhriti &amp; Soham
                   </p>
 
                   <div className="w-12 h-0.5 bg-[#B8860B] my-2 rounded-full shadow-xs" />
 
                   <p className="text-xs sm:text-sm text-[#5C4028] max-w-sm mt-1 leading-relaxed">
-                    {isAttending
+                    {guestCount > 0
                       ? 'We are delighted and look forward to celebrating with you in Mumbai.'
                       : 'Thank you for letting us know. You will be missed.'}
                   </p>
 
                   <div className="mt-4 p-4 rounded-xl border border-[#D4AF37]/50 bg-[#FFFDF8] shadow-xs w-full max-w-sm text-xs text-[#2B1B12] flex items-center justify-between">
                     <span className="font-bold">{fullName}</span>
-                    <span className={`px-2 py-0.5 rounded-full font-semibold ${isAttending ? 'bg-[#FCE8F0] text-[#C43A6B]' : 'bg-[#EFE7DC] text-[#5C4028]'}`}>
-                      {isAttending ? 'Ofcourse Yes' : 'Unfortunately No'}
+                    <span className={`px-2.5 py-0.5 rounded-full font-semibold ${guestCount > 0 ? 'bg-[#FCE8F0] text-[#C43A6B]' : 'bg-[#EFE7DC] text-[#5C4028]'}`}>
+                      {guestCount} {guestCount === 1 ? 'Guest' : 'Guests'}
                     </span>
                   </div>
 

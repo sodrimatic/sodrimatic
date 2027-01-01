@@ -20,14 +20,17 @@
   --color-text-highlight: #C43A6B;
   --color-text-disabled: #A89E82;
 
-  --font-lora: 'Lora', Georgia, serif;
-  --font-greatvibes: 'Great Vibes', cursive;
-  --font-vibes: 'Great Vibes', cursive;
-  --font-montecarlo: 'Great Vibes', cursive;
-  --font-heading: 'Lora', Georgia, serif;
-  --font-cursive: 'Great Vibes', cursive;
-  --font-bodoni: 'Lora', Georgia, serif;
-  --font-beau: 'Great Vibes', cursive;
+  --font-playfair: 'Playfair Display', Georgia, serif;
+  --font-elsie: 'Playfair Display', Georgia, serif;
+  --font-lora: 'Playfair Display', Georgia, serif;
+  --font-quintessential: 'Lora', Georgia, serif;
+  --font-greatvibes: 'Lora', Georgia, serif;
+  --font-vibes: 'Lora', Georgia, serif;
+  --font-montecarlo: 'Lora', Georgia, serif;
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-cursive: 'Lora', Georgia, serif;
+  --font-bodoni: 'Playfair Display', Georgia, serif;
+  --font-beau: 'Lora', Georgia, serif;
   --font-josefin: 'Josefin Sans', sans-serif;
   --font-body: 'Josefin Sans', sans-serif;
 }

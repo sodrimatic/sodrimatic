@@ -122,7 +122,7 @@ export default function ScratchCard() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="order-2 lg:order-1 lg:col-span-5 flex flex-col justify-start pt-2 lg:pt-6"
+            className="w-full min-w-0 order-2 lg:order-1 lg:col-span-5 flex flex-col justify-start pt-2 lg:pt-6"
           >
             {/* Desktop-only Header (Placed directly on #F6E6CD background) */}
             <div className="hidden lg:block mb-5">
@@ -133,7 +133,7 @@ export default function ScratchCard() {
                 {t.scratch?.title || 'Wedding Details'}
               </h2>
               <div className="w-14 h-0.5 bg-[#B8860B] my-2.5 rounded-full" />
-              <p className="font-vibes italic text-2xl sm:text-3xl text-[#C43A6B] tracking-wide">
+              <p className="font-vibes italic text-2xl sm:text-[26px] text-[#C43A6B] tracking-wide">
                 {t.scratch?.subtitle || 'a beautiful adventure begins'}
               </p>
             </div>
@@ -145,7 +145,7 @@ export default function ScratchCard() {
                   {t.scratch?.venueLabel || 'THE VENUE'}
                 </span>
                 <h3 className="font-lora font-bold text-3xl sm:text-4xl text-[#2C1B10] tracking-wide leading-tight">
-                  {t.scratch?.venueName || 'Banquet 9 & 10'}
+                  {t.scratch?.venueName || 'Flags Banquet 9 & 10'}
                 </h3>
                 <p className="font-josefin text-sm sm:text-base text-[#4E3827] font-medium mt-1 leading-relaxed max-w-md">
                   {t.scratch?.venueAddress || 'Evershine Mall, Chincholi Bunder, New Link Road, Malad West, Mumbai'}
@@ -156,25 +156,20 @@ export default function ScratchCard() {
               <div className="flex items-center gap-2.5 pt-0.5 text-[#2C1B10]">
                 <Clock className="w-5 h-5 text-[#C43A6B] shrink-0" />
                 <span className="font-josefin text-sm sm:text-base font-semibold text-[#3B281B]">
-                  {t.scratch?.timing || 'Celebrations begin at 4:30 PM'}
-                </span>
-                <span className="text-[11px] font-josefin font-bold text-[#8C6D37] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#EED19F]/65 border border-[#D4B458]/40">
-                  {t.scratch?.timingTag || 'EVENING'}
+                  {t.scratch?.timing || 'Celebrations begin 5 PM onwards'}
                 </span>
               </div>
             </div>
 
             {/* Direct Interactive Google Map - Clean & Unboxed */}
-            <div className="relative w-full h-48 sm:h-52 xl:h-56 rounded-2xl overflow-hidden border border-[#D4B458]/60 shadow-[0_8px_20px_rgba(40,25,14,0.1)] group">
+            <div className="relative w-full aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto lg:h-52 xl:h-56 rounded-2xl overflow-hidden border border-[#D4B458]/60 shadow-[0_8px_20px_rgba(40,25,14,0.1)] group isolate">
               <iframe
-                title="Banquet 9 & 10 Evershine Mall Malad West Location Map"
+                title="Flags Banquet 9 & 10 Evershine Mall Malad West Location Map"
                 src="https://maps.google.com/maps?q=Banquet+9+Evershine+Mall+Chincholi+Bunder+New+Link+Road+Malad+West+Mumbai+400064&t=&z=15&ie=UTF8&iwloc=&output=embed"
-                width="100%"
-                height="100%"
                 style={{ border: 0 }}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                className="w-full h-full filter saturate-[1.05]"
+                className="absolute inset-0 w-full h-full filter saturate-[1.05]"
               />
 
               {/* Floating Directions Button */}
@@ -250,7 +245,7 @@ export default function ScratchCard() {
 
                     {/* 1. TOP PART: THE ILLUMINATED WEDDING DATE */}
                     <div className="flex flex-col items-center justify-center my-auto pt-1 sm:pt-2">
-                      <span className="font-vibes italic text-xl sm:text-2xl md:text-3xl text-[#FFF6E5] tracking-wide block leading-none drop-shadow-xs">
+                      <span className="font-vibes italic text-xl sm:text-2xl md:text-[26px] text-[#FFF6E5] tracking-wide block leading-none drop-shadow-xs">
                         {t.scratch?.revealedPrefix || 'our wedding date is:'}
                       </span>
 

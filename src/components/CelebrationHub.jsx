@@ -106,7 +106,7 @@ export default function CelebrationHub() {
               {t.celebrationHub?.title || 'Celebration Lounge'}
             </h2>
             <div className="w-12 h-0.5 bg-[#FDE08A] md:bg-[#B8860B] mx-auto my-1.5 rounded-full shadow-xs" />
-            <p className="font-vibes italic text-xl sm:text-2xl lg:text-3xl text-[#FCE7F3] md:text-[#C43A6B] mt-0.5 max-w-xl mx-auto px-2">
+            <p className="font-vibes text-[22px] sm:text-2xl lg:text-[26px] text-[#FFF3C4] [text-shadow:0_1px_4px_rgba(24,36,16,0.55)] md:text-[#C43A6B] md:[text-shadow:none] md:italic mt-1 max-w-xl mx-auto px-2 leading-snug">
               {t.celebrationHub?.subtitle || 'Cheer for the couple, shower your blessings, and explore our memory wall ♡'}
             </p>
           </motion.div>

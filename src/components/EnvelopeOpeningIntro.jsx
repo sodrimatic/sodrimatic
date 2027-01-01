@@ -195,7 +195,7 @@ export default function EnvelopeOpeningIntro({ onOpenComplete }) {
           </motion.div>
 
           {/* ============================================================== */}
-          {/* TOP BAR: WORDMARK & SKIP BUTTON                                */}
+          {/* TOP BAR: SKIP BUTTON                                           */}
           {/* ============================================================== */}
           <motion.header
             animate={{
@@ -203,14 +203,8 @@ export default function EnvelopeOpeningIntro({ onOpenComplete }) {
               y: isEnteringSite ? -10 : 0,
             }}
             transition={{ duration: 0.4 }}
-            className="relative z-30 w-full max-w-5xl mx-auto px-5 sm:px-6 pt-6 sm:pt-8 flex items-center justify-between shrink-0"
+            className="relative z-30 w-full max-w-5xl mx-auto px-5 sm:px-6 pt-6 sm:pt-8 flex items-center justify-end shrink-0"
           >
-            <div className="flex items-center gap-2">
-              <span className="font-lora font-bold text-sm sm:text-base tracking-[0.25em] text-[#3E4F2A] uppercase drop-shadow-[0_1px_4px_rgba(255,255,255,0.9)]">
-                D&amp;S
-              </span>
-            </div>
-
             <div className="flex items-center gap-2 sm:gap-3">
               {/* Skip Intro Button */}
               <button
@@ -238,7 +232,7 @@ export default function EnvelopeOpeningIntro({ onOpenComplete }) {
               transition={{ duration: 0.35 }}
               className="text-center px-4 mb-3 sm:mb-5 max-w-xl mx-auto pointer-events-none select-none shrink-0"
             >
-              <span className="font-josefin text-[10px] sm:text-xs tracking-[0.3em] text-[#7DA457] uppercase font-semibold block drop-shadow-[0_1px_3px_rgba(255,255,255,0.95)]">
+              <span className="font-josefin text-[11px] sm:text-xs tracking-[0.3em] text-[#6E2542] uppercase font-bold block drop-shadow-[0_1px_2px_rgba(255,255,255,0.8)]">
                 {t.intro?.kicker || 'A LITTLE NOTE FOR A BIGGER CHAPTER'}
               </span>
               <h1 className="font-lora text-xl sm:text-2xl md:text-3xl text-[#3E4F2A] font-medium tracking-wide mt-1 drop-shadow-[0_1px_4px_rgba(255,255,255,0.95)]">

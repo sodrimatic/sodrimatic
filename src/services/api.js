@@ -570,9 +570,15 @@ export async function submitRsvp(rsvpData) {
     throw new Error(nameValidation.error || 'Invalid name provided.');
   }
 
+  const parsedGuests = Number(rsvpData?.guests);
+  if (!Number.isInteger(parsedGuests) || parsedGuests < 0 || parsedGuests > 10) {
+    throw new Error('Guest count must be between 0 and 10.');
+  }
+
   const cleanRsvp = {
     ...rsvpData,
     name: nameValidation.sanitized,
+    guests: parsedGuests,
     message: sanitizeText(rsvpData?.message || '', 250),
   };
 
