@@ -1,41 +1,15 @@
 /**
  * @license
  * SPDX-License-Identifier: Apache-2.0
- * 
- * Google Apps Script (Code.gs)
- * Backend for Dhriti & Soham Wedding Application.
- * 
- * Target Folders & Spreadsheets:
- * 1. Wishes & Blessings: wishes.xlsx
- * 2. RSVP Responses: RSVPresponse.xlsx
- * 3. Uploaded Photos (Guest Uploads): UploadedPhotos folder
- * 4. Approved Photos (Displayed on Memory Wall): ApprovedPhotos folder
- * 
- * Setup Instructions:
- * 1. Open your Apps Script editor.
- * 2. Replace all code in the editor with this entire Code.gs file.
- * 3. Verify WISHES_SPREADSHEET_ID, RSVP_SPREADSHEET_ID, UPLOADED_PHOTOS_FOLDER_ID, and APPROVED_PHOTOS_FOLDER_ID below.
- * 4. Click Deploy -> Manage deployments -> Edit -> Version: New version -> Deploy.
+ *
+ * Google Apps Script backend for Dhriti & Soham Wedding Application.
  */
 
-// Your Wishes Google Sheet (wishes.xlsx):
 const WISHES_SPREADSHEET_ID = "https://docs.google.com/spreadsheets/d/13Rk6KXWDrRIZn20IFgO_m8FNmZLycLQCr5QOik-qhHk/edit";
-
-// Your RSVP Google Sheet (RSVPresponse.xlsx):
-// Leave as empty string "" to auto-detect "RSVPresponse" in your Google Drive / wedding_website folder,
-// or paste your RSVPresponse.xlsx Google Sheet URL/ID here:
 const RSVP_SPREADSHEET_ID = "https://docs.google.com/spreadsheets/d/1Lu-HgN44faxWjIFeDYJophmXWI1jU8N4KLPBQhInt7s/edit";
-
-// Google Drive Folder for guest photo uploads (UploadedPhotos):
 const UPLOADED_PHOTOS_FOLDER_ID = "https://drive.google.com/drive/folders/1xes_lzI71UHtS_4p16UK4uOeE4V_lLa_";
-
-// Google Drive Folder for approved photos displayed on the wall (ApprovedPhotos):
 const APPROVED_PHOTOS_FOLDER_ID = "https://drive.google.com/drive/folders/1A5A4YXsNBvvLPxu3cVsr28lPZBJnKv9r";
 
-/**
- * Test function: In Apps Script editor, select this function and click "Run"
- * to verify it connects to wishes.xlsx!
- */
 function testWishesConnection() {
   const ss = getTargetSpreadsheet();
   if (!ss) {
@@ -47,10 +21,6 @@ function testWishesConnection() {
   Logger.log("✅ Target tab: " + sheet.getName() + " (Last row: " + sheet.getLastRow() + ")");
 }
 
-/**
- * Test function: In Apps Script editor, select this function and click "Run"
- * to verify it connects to RSVPresponse.xlsx!
- */
 function testRsvpConnection() {
   const ss = getRsvpSpreadsheet();
   if (!ss) {
@@ -63,10 +33,6 @@ function testRsvpConnection() {
   Logger.log("✅ Target tab: " + sheet.getName() + " (Last row: " + sheet.getLastRow() + ")");
 }
 
-/**
- * Test function: In Apps Script editor, select this function and click "Run"
- * to verify it connects to both UploadedPhotos and ApprovedPhotos folders!
- */
 function testPhotoFoldersConnection() {
   const uploadId = extractFolderId(UPLOADED_PHOTOS_FOLDER_ID);
   const approvedId = extractFolderId(APPROVED_PHOTOS_FOLDER_ID);
@@ -93,9 +59,6 @@ function testPhotoFoldersConnection() {
   }
 }
 
-/**
- * Extracts clean ID whether user provided a full URL or a raw ID
- */
 function extractSpreadsheetId(input) {
   if (!input) return "";
   const match = String(input).match(/\/d\/([a-zA-Z0-9-_]+)/);
@@ -108,11 +71,7 @@ function extractFolderId(input) {
   return match ? match[1] : String(input).trim();
 }
 
-/**
- * Resolves the target spreadsheet for Wishes & Blessings
- */
 function getTargetSpreadsheet() {
-  // 1. Explicit WISHES_SPREADSHEET_ID (URL or ID)
   if (WISHES_SPREADSHEET_ID && WISHES_SPREADSHEET_ID !== "YOUR_SPREADSHEET_ID_HERE") {
     const cleanId = extractSpreadsheetId(WISHES_SPREADSHEET_ID);
     if (cleanId) {
@@ -131,13 +90,11 @@ function getTargetSpreadsheet() {
     }
   }
 
-  // 2. Container-bound sheet (Extensions -> Apps Script from inside the sheet)
   try {
     const active = SpreadsheetApp.getActiveSpreadsheet();
     if (active) return active;
   } catch (e) {}
 
-  // 3. Search Drive for any sheet named "wishes" or "Wishes"
   try {
     const fileIter = DriveApp.getFilesByName("wishes");
     while (fileIter.hasNext()) {
@@ -148,7 +105,6 @@ function getTargetSpreadsheet() {
     }
   } catch (e) {}
 
-  // 4. Search Drive: wedding_website folder
   try {
     const root = DriveApp.getRootFolder();
     const fIter = root.getFoldersByName("wedding_website");
@@ -162,7 +118,6 @@ function getTargetSpreadsheet() {
           return SpreadsheetApp.open(file);
         }
       }
-      // Check subfolders
       const subFolders = folder.getFolders();
       while (subFolders.hasNext()) {
         const sub = subFolders.next();
@@ -183,14 +138,9 @@ function getTargetSpreadsheet() {
   return null;
 }
 
-/**
- * Returns the dedicated "Wishes" sheet tab.
- * Ensures it NEVER writes to or reads from click-count / Sheet1 data.
- */
 function getWishesSheet(ss) {
   if (!ss) return null;
 
-  // Search case-insensitively for a sheet/tab with 'wish' or 'blessing' in its name
   const allSheets = ss.getSheets();
   for (let i = 0; i < allSheets.length; i++) {
     const name = allSheets[i].getName().toLowerCase().trim();
@@ -199,14 +149,12 @@ function getWishesSheet(ss) {
     }
   }
 
-  // Look for common tab names
   const preferredNames = ["Wishes", "wishes", "Blessings", "blessings"];
   for (let i = 0; i < preferredNames.length; i++) {
     const s = ss.getSheetByName(preferredNames[i]);
     if (s) return s;
   }
 
-  // Since this is the wishes.xlsx spreadsheet, use first sheet tab
   if (allSheets.length > 0) {
     return allSheets[0];
   }
@@ -214,11 +162,7 @@ function getWishesSheet(ss) {
   return ss.insertSheet("Wishes");
 }
 
-/**
- * Resolves the target spreadsheet for RSVP Responses (RSVPresponse.xlsx)
- */
 function getRsvpSpreadsheet() {
-  // 1. Explicit RSVP_SPREADSHEET_ID (URL or ID)
   if (RSVP_SPREADSHEET_ID && RSVP_SPREADSHEET_ID !== "YOUR_RSVP_SPREADSHEET_URL_OR_ID_HERE") {
     const cleanId = extractSpreadsheetId(RSVP_SPREADSHEET_ID);
     if (cleanId) {
@@ -237,7 +181,6 @@ function getRsvpSpreadsheet() {
     }
   }
 
-  // 2. Search Drive for files named "RSVPresponse", "RSVPresponse.xlsx", etc.
   const searchNames = [
     "RSVPresponse",
     "RSVPresponse.xlsx",
@@ -262,7 +205,6 @@ function getRsvpSpreadsheet() {
     } catch (e) {}
   }
 
-  // 3. Search Drive inside "wedding_website" folder and subfolders
   try {
     const root = DriveApp.getRootFolder();
     const fIter = root.getFoldersByName("wedding_website");
@@ -278,7 +220,6 @@ function getRsvpSpreadsheet() {
           } catch (e) {}
         }
       }
-      // Check subfolders
       const subFolders = folder.getFolders();
       while (subFolders.hasNext()) {
         const sub = subFolders.next();
@@ -298,7 +239,6 @@ function getRsvpSpreadsheet() {
     console.error("Error searching wedding_website for RSVPresponse:", err);
   }
 
-  // 4. Fallback search across Drive
   try {
     const iter = DriveApp.searchFiles("title contains 'RSVPresponse' or title contains 'rsvpresponse'");
     while (iter.hasNext()) {
@@ -309,13 +249,11 @@ function getRsvpSpreadsheet() {
     }
   } catch (e) {}
 
-  // 5. Container-bound sheet fallback
   try {
     const active = SpreadsheetApp.getActiveSpreadsheet();
     if (active) return active;
   } catch (e) {}
 
-  // 6. If not found, auto-create "RSVPresponse" in wedding_website folder or root Drive
   try {
     let targetFolder = null;
     const fIter = DriveApp.getRootFolder().getFoldersByName("wedding_website");
@@ -336,10 +274,6 @@ function getRsvpSpreadsheet() {
   return null;
 }
 
-/**
- * Handle GET Requests
- * e.g. ?action=getBlessings, ?action=getWishes, ?action=getPhotos, ?action=ping
- */
 function doGet(e) {
   try {
     const action = (e && e.parameter && e.parameter.action) || "ping";
@@ -393,9 +327,6 @@ function doGet(e) {
   }
 }
 
-/**
- * Handle POST Requests
- */
 function doPost(e) {
   try {
     if (!e || !e.postData || !e.postData.contents) {
@@ -421,10 +352,6 @@ function doPost(e) {
   }
 }
 
-/**
- * Record wish/blessing in Google Sheet (wishes.xlsx)
- * Appends row: [Timestamp, Wish] (No sender)
- */
 function handleBlessing(data) {
   const ss = getTargetSpreadsheet();
   if (!ss) {
@@ -442,7 +369,6 @@ function handleBlessing(data) {
     });
   }
 
-  // If brand new or empty sheet, add header row (no Sender)
   if (sheet.getLastRow() === 0) {
     sheet.appendRow(["Timestamp", "Wish"]);
     sheet.getRange(1, 1, 1, 2).setFontWeight("bold");
@@ -468,9 +394,6 @@ function handleBlessing(data) {
   });
 }
 
-/**
- * Fetch blessings/wishes list & total count from wishes.xlsx
- */
 function getBlessingsList() {
   const ss = getTargetSpreadsheet();
   if (!ss) {
@@ -497,7 +420,6 @@ function getBlessingsList() {
     let text = "";
     let timestamp = row[0];
 
-    // Priority: Column 2 (Wish text in standard [Timestamp, Wish])
     if (row.length >= 2 && row[1] && isNaN(Number(row[1]))) {
       text = String(row[1]).trim();
     } else if (row.length >= 1 && row[0] && isNaN(Number(row[0])) && isNaN(Date.parse(row[0]))) {
@@ -530,21 +452,11 @@ function getBlessingsList() {
   };
 }
 
-/**
- * ==============================================================
- * Tug of War Cheers Management (PropertiesService + Sheet Sync)
- * ==============================================================
- */
-
-/**
- * Fetch latest cheer scores (Bride & Groom)
- */
 function getCheerCounts() {
   const props = PropertiesService.getScriptProperties();
   let bride = props.getProperty("cheers_bride");
   let groom = props.getProperty("cheers_groom");
 
-  // If not yet in script properties, initialize from Google Sheet or fallback to 148
   if (bride === null || groom === null) {
     const sheetData = readCheersFromSheet();
     bride = String(sheetData.bride);
@@ -563,9 +475,6 @@ function getCheerCounts() {
   };
 }
 
-/**
- * Handle batched cheer increments from guests
- */
 function handleCheer(data) {
   const brideDelta = parseInt(data.brideDelta || (data.team === "bride" ? (data.delta || 1) : 0), 10) || 0;
   const groomDelta = parseInt(data.groomDelta || (data.team === "groom" ? (data.delta || 1) : 0), 10) || 0;
@@ -588,12 +497,10 @@ function handleCheer(data) {
     props.setProperty("cheers_groom", String(groom));
   } catch (e) {}
 
-  // Invalidate Cache
   try {
     CacheService.getScriptCache().remove("cache_cheers");
   } catch (e) {}
 
-  // Synchronize to TugOfWar sheet tab in wishes.xlsx
   syncCheersToSheet(bride, groom);
 
   return jsonResponse({
@@ -604,9 +511,6 @@ function handleCheer(data) {
   });
 }
 
-/**
- * Read cheers from "TugOfWar" sheet tab in wishes.xlsx
- */
 function readCheersFromSheet() {
   try {
     const ss = getTargetSpreadsheet();
@@ -614,7 +518,6 @@ function readCheersFromSheet() {
 
     let sheet = ss.getSheetByName("TugOfWar") || ss.getSheetByName("Cheers");
     if (!sheet) {
-      // Auto-create sheet tab with initial values
       sheet = ss.insertSheet("TugOfWar");
       sheet.appendRow(["Team", "Cheers", "Last Updated"]);
       sheet.getRange(1, 1, 1, 3).setFontWeight("bold");
@@ -643,9 +546,6 @@ function readCheersFromSheet() {
   }
 }
 
-/**
- * Sync updated scores into "TugOfWar" sheet tab
- */
 function syncCheersToSheet(bride, groom) {
   try {
     const ss = getTargetSpreadsheet();
@@ -668,9 +568,6 @@ function syncCheersToSheet(bride, groom) {
   }
 }
 
-/**
- * Store Base64 Photo in "UploadedPhotos" Google Drive folder
- */
 function handlePhotoUpload(data) {
   if (!data.base64) {
     return jsonResponse({ status: "error", message: "Missing base64 data" });
@@ -686,7 +583,6 @@ function handlePhotoUpload(data) {
     }
   }
 
-  // Fallback search by folder name "UploadedPhotos"
   if (!folder) {
     try {
       const iter = DriveApp.getFoldersByName("UploadedPhotos");
@@ -739,9 +635,6 @@ function handlePhotoUpload(data) {
   });
 }
 
-/**
- * Fetch approved photos from "ApprovedPhotos" Google Drive folder
- */
 function getDrivePhotos() {
   try {
     let folder = null;
@@ -754,7 +647,6 @@ function getDrivePhotos() {
       }
     }
 
-    // Fallback search by folder name "ApprovedPhotos"
     if (!folder) {
       try {
         const iter = DriveApp.getFoldersByName("ApprovedPhotos");
@@ -794,9 +686,6 @@ function getDrivePhotos() {
   }
 }
 
-/**
- * Append RSVP row to Google Sheet (RSVPresponse.xlsx)
- */
 function handleRsvp(data) {
   const ss = getRsvpSpreadsheet();
   if (!ss) {
@@ -806,37 +695,44 @@ function handleRsvp(data) {
     });
   }
 
-  // Target tab: "RSVP", "Responses", "Sheet1", or first available sheet tab
   let sheet = ss.getSheetByName("RSVP") || ss.getSheetByName("Responses") || ss.getSheetByName("Sheet1") || (ss.getSheets().length > 0 ? ss.getSheets()[0] : null);
   if (!sheet) {
     sheet = ss.insertSheet("RSVP");
   }
 
-  // If brand new or empty sheet, add clean header row including Guests
   if (sheet.getLastRow() === 0) {
-    sheet.appendRow(["Timestamp", "Full Name", "Attending", "Guests", "Message"]);
-    sheet.getRange(1, 1, 1, 5).setFontWeight("bold");
+    sheet.appendRow(["Timestamp", "Full Name", "Guest Count"]);
+    sheet.getRange(1, 1, 1, 3).setFontWeight("bold");
   }
 
-  // Check existing sheet headers to map columns dynamically without shifting
+  const guestCount = (data.guests !== undefined && data.guests !== null && data.guests !== "")
+    ? Number(data.guests)
+    : (data.attending ? 1 : 0);
+
   const lastCol = Math.max(sheet.getLastColumn(), 1);
   const rawHeaders = sheet.getRange(1, 1, 1, lastCol).getValues()[0];
   const headers = rawHeaders.map(function(h) {
     return String(h).toLowerCase().trim();
   });
 
-  const hasDietaryCol = headers.some(function(h) { return h.indexOf("diet") > -1; });
-  const hasGuestCol = headers.some(function(h) { return h.indexOf("guest") > -1; });
+  // Migrate legacy "Attending" header in Column C to "Guest Count" if no guest/count column exists
+  const hasCountCol = headers.some(function(h) {
+    return h.indexOf("guest") > -1 || h.indexOf("count") > -1;
+  });
+  if (!hasCountCol && headers.length >= 3 && headers[2].indexOf("attend") > -1) {
+    sheet.getRange(1, 3).setValue("Guest Count");
+    headers[2] = "guest count";
+  }
 
-  if (hasDietaryCol || hasGuestCol) {
-    // Map dynamically to existing headers
+  const hasMappedCountCol = headers.some(function(h) {
+    return h.indexOf("guest") > -1 || h.indexOf("count") > -1;
+  });
+
+  if (hasMappedCountCol) {
     const row = headers.map(function(h) {
       if (h.indexOf("time") > -1 || h.indexOf("date") > -1) return new Date();
       if (h.indexOf("name") > -1) return data.name || "Anonymous";
-      if (h.indexOf("attend") > -1) return data.attending ? "Joyfully Accept" : "Regretfully Decline";
-      if (h.indexOf("guest") > -1) return data.guests != null ? data.guests : (data.attending ? "Attending" : "-");
-      if (h.indexOf("diet") > -1) return data.dietary || "-";
-      if (h.indexOf("mess") > -1 || h.indexOf("note") > -1 || h.indexOf("wish") > -1) return data.message || "";
+      if (h.indexOf("guest") > -1 || h.indexOf("count") > -1) return guestCount;
       return "";
     });
     sheet.appendRow(row);
@@ -844,8 +740,7 @@ function handleRsvp(data) {
     sheet.appendRow([
       new Date(),
       data.name || "Anonymous",
-      data.attending ? "Joyfully Accepts" : "Regretfully Decline",
-      data.message || (data.guests != null ? (data.guests + " Guest(s)") : "")
+      guestCount
     ]);
   }
 
@@ -855,9 +750,6 @@ function handleRsvp(data) {
   });
 }
 
-/**
- * Return JSON response with CORS headers
- */
 function jsonResponse(data) {
   return ContentService.createTextOutput(JSON.stringify(data))
     .setMimeType(ContentService.MimeType.JSON);

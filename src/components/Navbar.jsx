@@ -173,7 +173,7 @@ export default function Navbar({ onReplayIntro }) {
               className="flex items-center min-h-[44px] py-1 transition-transform hover:scale-105 active:scale-95"
             >
               <img
-                src="/new/ds-monogram.png"
+                src="/new/ds-monogram.webp"
                 alt="D&S Monogram"
                 className="h-9 sm:h-10 w-auto object-contain select-none"
               />

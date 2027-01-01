@@ -138,7 +138,7 @@ export default function RSVPSection() {
             {/* D&S Monogram Crest */}
             <div className="w-14 h-14 sm:w-16 sm:h-16 mb-2.5 filter drop-shadow-[0_2px_8px_rgba(255,255,255,0.65)]">
               <img
-                src="/new/ds-monogram.png"
+                src="/new/ds-monogram.webp"
                 alt="Dhriti & Soham Monogram"
                 className="w-full h-full object-contain select-none"
               />
@@ -287,7 +287,7 @@ export default function RSVPSection() {
 
                   <p className="text-xs sm:text-sm text-[#5C4028] max-w-sm mt-1 leading-relaxed">
                     {guestCount > 0
-                      ? 'We are delighted and look forward to celebrating with you in Mumbai.'
+                      ? 'We are delighted and look forward to celebrating with you.'
                       : 'Thank you for letting us know. You will be missed.'}
                   </p>
 

@@ -14,6 +14,15 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#F7F8E8" />
 
+  <!-- Preload critical Envelope Intro WebP assets so rendering is instant with zero vertical strip loading -->
+  <link rel="preload" as="image" type="image/webp" href="%BASE_URL%new/envelop-bg-desktop.webp" media="(min-width: 768px)" fetchpriority="high" />
+  <link rel="preload" as="image" type="image/webp" href="%BASE_URL%new/envelop-bg-mobile.webp" media="(max-width: 767px)" fetchpriority="high" />
+  <link rel="preload" as="image" type="image/webp" href="%BASE_URL%new/desktop-envelop.webp" fetchpriority="high" />
+  <link rel="preload" as="image" type="image/webp" href="%BASE_URL%new/envelop-flap.webp" fetchpriority="high" />
+  <link rel="preload" as="image" type="image/webp" href="%BASE_URL%new/envelop-letter.webp" fetchpriority="high" />
+  <link rel="preload" as="image" type="image/webp" href="%BASE_URL%new/wax-seal.webp" fetchpriority="high" />
+  <link rel="preload" as="image" type="image/webp" href="%BASE_URL%new/ds-monogram.webp" />
+
   <!-- Google Fonts Preconnect & Stylesheets -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

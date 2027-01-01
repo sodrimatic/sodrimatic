@@ -33,6 +33,7 @@ export default function EnvelopeOpeningIntro({ onOpenComplete }) {
   const [phase, setPhase] = useState('sealed');
   const [isFlapBehind, setIsFlapBehind] = useState(false);
   const [isExiting, setIsExiting] = useState(false);
+  const [isAssetsReady, setIsAssetsReady] = useState(false);
   const timersRef = useRef([]);
 
   // Responsive listener
@@ -49,23 +50,57 @@ export default function EnvelopeOpeningIntro({ onOpenComplete }) {
     };
   }, []);
 
-  // Preload opening assets
+  // Preload & decode critical intro assets atomically so no layers load piecemeal
   useEffect(() => {
-    const assetsToPreload = [
-      '/new/envelop-bg-desktop.webp',
-      '/new/envelop-bg-mobile.png',
-      '/new/desktop-envelop.png',
-      '/new/wax-seal.png',
-      '/new/envelop-letter.png',
-      '/new/ds-monogram.png',
-      '/images/homepage-desktop.png',
-      '/images/homepage-mobile.png',
+    let active = true;
+    const viewportBg =
+      typeof window !== 'undefined' && window.innerWidth < 768
+        ? '/new/envelop-bg-mobile.webp'
+        : '/new/envelop-bg-desktop.webp';
+
+    const criticalAssets = [
+      viewportBg,
+      '/new/desktop-envelop.webp',
+      '/new/envelop-flap.webp',
+      '/new/envelop-letter.webp',
+      '/new/wax-seal.webp',
+      '/new/ds-monogram.webp',
     ];
 
-    assetsToPreload.forEach((src) => {
-      const img = new Image();
-      img.src = src;
+    const decodeImage = (src) =>
+      new Promise((resolve) => {
+        const img = new Image();
+        img.src = src;
+        if (img.decode) {
+          img.decode().then(resolve).catch(resolve);
+        } else {
+          img.onload = resolve;
+          img.onerror = resolve;
+        }
+      });
+
+    // Safety timeout prevents stalling on very slow connections
+    const safetyTimer = setTimeout(() => {
+      if (active) setIsAssetsReady(true);
+    }, 1600);
+
+    Promise.all(criticalAssets.map(decodeImage)).then(() => {
+      if (!active) return;
+      clearTimeout(safetyTimer);
+      setIsAssetsReady(true);
+
+      // Warm hero images only AFTER envelope assets finish so they don't compete for bandwidth
+      const heroAssets = ['/images/homepage-desktop.png', '/images/homepage-mobile.png'];
+      heroAssets.forEach((src) => {
+        const img = new Image();
+        img.src = src;
+      });
     });
+
+    return () => {
+      active = false;
+      clearTimeout(safetyTimer);
+    };
   }, []);
 
   // Lock body scroll during intro
@@ -151,7 +186,7 @@ export default function EnvelopeOpeningIntro({ onOpenComplete }) {
   };
 
   const bgImage = isMobile
-    ? '/new/envelop-bg-mobile.png'
+    ? '/new/envelop-bg-mobile.webp'
     : '/new/envelop-bg-desktop.webp';
 
   const isFlapOpen = phase !== 'sealed';
@@ -241,8 +276,14 @@ export default function EnvelopeOpeningIntro({ onOpenComplete }) {
             </motion.div>
 
             {/* 2. UNIFIED ENVELOPE STAGE (Aspect Ratio: 1536 / 1024) */}
-            <div
+            <motion.div
               onClick={handleOpenEnvelope}
+              initial={false}
+              animate={{
+                opacity: isAssetsReady ? 1 : 0,
+                scale: isAssetsReady ? 1 : 0.97,
+              }}
+              transition={{ duration: 0.35, ease: 'easeOut' }}
               className={`relative cursor-pointer transition-transform duration-300 w-[92vw] max-w-[350px] sm:max-w-[500px] aspect-[1536/1024] mx-auto ${
                 phase === 'sealed' ? 'hover:scale-[1.015] active:scale-[0.99]' : ''
               }`}
@@ -306,32 +347,35 @@ export default function EnvelopeOpeningIntro({ onOpenComplete }) {
               >
                 <div className="relative w-full h-full flex flex-col items-center justify-start">
                   <img
-                    src="/new/envelop-letter.png"
+                    src="/new/envelop-letter.webp"
                     alt="Dhriti & Soham Illustrated Invitation Letter"
                     className="w-full h-full object-contain object-top pointer-events-none drop-shadow-[0_12px_28px_rgba(0,0,0,0.22)]"
                     loading="eager"
+                    decoding="sync"
                   />
 
-                  {/* Letter Text Overlay */}
-                  <div className="absolute inset-x-4 top-[32%] sm:top-[34%] flex flex-col items-center text-center">
-                    <div className="w-7 sm:w-9 h-7 sm:h-9 mb-1 opacity-90">
-                      <img
-                        src="/new/ds-monogram.png"
-                        alt="D&S Monogram"
-                        className="w-full h-full object-contain filter drop-shadow-xs"
-                      />
+                  {/* Letter Text Overlay (only shown once envelope fold layers are ready) */}
+                  {isAssetsReady && (
+                    <div className="absolute inset-x-4 top-[32%] sm:top-[34%] flex flex-col items-center text-center">
+                      <div className="w-7 sm:w-9 h-7 sm:h-9 mb-1 opacity-90">
+                        <img
+                          src="/new/ds-monogram.webp"
+                          alt="D&S Monogram"
+                          className="w-full h-full object-contain filter drop-shadow-xs"
+                        />
+                      </div>
+
+                      <h2 className="font-lora font-bold text-xs sm:text-base md:text-lg text-[#3E4F2A] tracking-wider uppercase">
+                        Dhriti &amp; Soham
+                      </h2>
+
+                      <p className="font-vibes italic text-xs sm:text-base text-[#C43A6B] mt-0.5 tracking-wide">
+                        {t.intro?.foreverBegins || 'our forever begins'}
+                      </p>
+
+                      <div className="w-10 h-0.5 bg-[#D4B458]/70 mt-1 rounded-full" />
                     </div>
-
-                    <h2 className="font-lora font-bold text-xs sm:text-base md:text-lg text-[#3E4F2A] tracking-wider uppercase">
-                      Dhriti &amp; Soham
-                    </h2>
-
-                    <p className="font-vibes italic text-xs sm:text-base text-[#C43A6B] mt-0.5 tracking-wide">
-                      {t.intro?.foreverBegins || 'our forever begins'}
-                    </p>
-
-                    <div className="w-10 h-0.5 bg-[#D4B458]/70 mt-1 rounded-full" />
-                  </div>
+                  )}
                 </div>
               </motion.div>
 
@@ -341,13 +385,15 @@ export default function EnvelopeOpeningIntro({ onOpenComplete }) {
                 style={{
                   zIndex: 4,
                   clipPath: 'polygon(5.4% 12.3%, 50.0% 65.4%, 94.6% 12.3%, 94.6% 88.1%, 5.4% 88.1%)',
+                  background: 'linear-gradient(180deg, #EFE5D5 0%, #E4D7C4 100%)',
                 }}
               >
                 <img
-                  src="/new/desktop-envelop.png"
+                  src="/new/desktop-envelop.webp"
                   alt="Envelope Pocket Folds"
                   className="w-full h-full object-fill filter drop-shadow-[0_4px_16px_rgba(0,0,0,0.12)]"
                   loading="eager"
+                  decoding="sync"
                 />
               </div>
 
@@ -376,13 +422,15 @@ export default function EnvelopeOpeningIntro({ onOpenComplete }) {
                     clipPath: 'polygon(0% 0%, 100% 0%, 50% 100%)',
                     backfaceVisibility: 'hidden',
                     WebkitBackfaceVisibility: 'hidden',
+                    background: 'linear-gradient(180deg, #EFE5D5 0%, #E5D8C5 100%)',
                   }}
                 >
                   <img
-                    src="/new/envelop-flap.png"
+                    src="/new/envelop-flap.webp"
                     alt="Envelope Top Flap"
                     className="w-full h-full object-fill filter drop-shadow-xs"
                     loading="eager"
+                    decoding="sync"
                   />
                 </div>
 
@@ -421,10 +469,11 @@ export default function EnvelopeOpeningIntro({ onOpenComplete }) {
                   className="w-[68px] h-[68px] sm:w-[86px] sm:h-[86px] flex items-center justify-center relative filter drop-shadow-[0_4px_14px_rgba(78,39,18,0.42)]"
                 >
                   <img
-                    src="/new/wax-seal.png"
+                    src="/new/wax-seal.webp"
                     alt="Dhriti & Soham Wax Seal"
                     className="w-full h-full object-contain"
                     loading="eager"
+                    decoding="sync"
                   />
 
                   {/* Subtle Breathing Glow when sealed */}
@@ -444,7 +493,7 @@ export default function EnvelopeOpeningIntro({ onOpenComplete }) {
                   )}
                 </motion.div>
               </div>
-            </div>
+            </motion.div>
 
             {/* 3. BOTTOM CTA: "OPEN INVITATION" & INSTRUCTION HINT (Positioned a bit below the envelope) */}
             <footer className="relative z-30 w-full max-w-xs sm:max-w-md mx-auto px-4 mt-4 sm:mt-6 flex flex-col items-center justify-center shrink-0">
